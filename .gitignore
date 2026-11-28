@@ -1,0 +1,5 @@
+# Course workbooks and other paid material stay on your machine, never in the repo
+*.pdf
+private/
+.DS_Store
+Thumbs.db
