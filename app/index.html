@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f3d5c">
+<meta name="description" content="System design syllabus map, HLD + LLD journey with notes, Udemy course picks and weekly plan.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="System Design">
+<title>System Design Atlas</title>
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+.applinks{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.applinks a,.applinks button{font-family:var(--f-mono);font-size:12.5px;text-decoration:none;background:var(--sheet);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px 11px;cursor:pointer}
+.applinks .ver{font-family:var(--f-mono);font-size:11px;color:var(--muted);margin-left:auto}</style>
+</head>
+<body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a blueprint sheet. Sticky tab bar, then one of three views: syllabus map (SVG node graph + detail panel), course shelf, weekly plan. */
+:root{
+  --bg:#eef2f6; --sheet:#f8fafc; --ink:#14243a; --muted:#56677d; --line:#c9d4e1; --grid:#dfe6ee;
+  --accent:#1f5fbf; --accent-soft:#dbe7f8; --pick:#c2620a; --pick-soft:#fbe9d6; --done:#1f8a5b; --done-soft:#d8f0e4;
+  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0d1520; --sheet:#121c2a; --ink:#e3eaf3; --muted:#93a3b8; --line:#2a3a50; --grid:#18243404;
+  --accent:#6ea4ff; --accent-soft:#1a2c48; --pick:#f0a254; --pick-soft:#3a2614; --done:#4fc98f; --done-soft:#143327; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0d1520; --sheet:#121c2a; --ink:#e3eaf3; --muted:#93a3b8; --line:#2a3a50; --grid:#18243404;
+  --accent:#6ea4ff; --accent-soft:#1a2c48; --pick:#f0a254; --pick-soft:#3a2614; --done:#4fc98f; --done-soft:#143327; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
+header.top{padding-block:28px 12px}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(28px,5vw,44px);line-height:1.1;margin:6px 0 10px;text-wrap:balance}
+h2{font-family:var(--f-display);font-weight:700;font-size:24px;margin:0 0 6px;text-wrap:balance}
+h3{font-family:var(--f-display);font-weight:500;font-size:18px;margin:0 0 4px}
+.lede{max-width:68ch;color:var(--muted);margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;flex-wrap:wrap;padding-block:8px;margin-bottom:20px}
+nav.tabs a{font-family:var(--f-mono);font-size:13px;text-decoration:none;color:var(--muted);padding:7px 12px;border-radius:6px;border:1px solid transparent}
+nav.tabs a[aria-current="page"]{color:var(--ink);background:var(--sheet);border-color:var(--line)}
+nav.tabs a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.progress{margin-left:auto;font-family:var(--f-mono);font-size:12px;color:var(--muted);align-self:center}
+.verdict{display:grid;grid-template-columns:1fr;gap:14px;background:var(--pick-soft);border:1px solid var(--pick);border-radius:10px;padding:18px 20px;margin-bottom:22px}
+.verdict b{color:var(--pick)}
+.verdict p{margin:0;max-width:75ch}
+/* Map */
+.map-layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start}
+@media (max-width:900px){.map-layout{grid-template-columns:minmax(0,1fr)}}
+.graph-box{background:var(--sheet);border:1px solid var(--line);border-radius:10px;overflow-x:auto}
+.graph-box svg{display:block}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.node rect{fill:var(--sheet);stroke:var(--line);stroke-width:1.2}
+.node text{fill:var(--ink);font-family:var(--f-body);font-size:12px}
+.node{cursor:pointer}
+.node:hover rect,.node:focus rect{stroke:var(--accent);stroke-width:2}
+.node.sel rect{stroke:var(--accent);stroke-width:2.5;fill:var(--accent-soft)}
+.node.done rect{fill:var(--done-soft);stroke:var(--done)}
+.node.ai rect{stroke-dasharray:4 3}
+.node:focus{outline:none}
+.edge{fill:none;stroke:var(--line);stroke-width:1.3}
+.edge.hot{stroke:var(--accent);stroke-width:2}
+.phase-label{fill:var(--muted);font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.phase-band{fill:var(--accent-soft);opacity:.35}
+.detail{background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:18px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 64px)}
+@media (max-width:900px){.detail{position:static}}
+.detail .tag{font-family:var(--f-mono);font-size:11px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
+.detail ul{padding-left:18px;margin:8px 0}
+.detail li{margin:3px 0}
+.detail .sub{font-family:var(--f-mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-top:14px}
+.detail a{color:var(--accent)}
+.where{background:var(--accent-soft);border-radius:6px;padding:8px 10px;font-size:13px;margin-top:6px}
+.check{display:flex;gap:8px;align-items:center;margin-top:14px;font-weight:500}
+.check input{width:18px;height:18px;accent-color:var(--done)}
+/* Courses */
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 16px}
+.filters button{font-family:var(--f-mono);font-size:12px;background:var(--sheet);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.course{background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.course.top{border:2px solid var(--pick)}
+.badge{align-self:flex-start;font-family:var(--f-mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;border-radius:4px;background:var(--accent-soft);color:var(--accent)}
+.course.top .badge{background:var(--pick);color:var(--sheet)}
+.course .by{color:var(--muted);font-size:13px;margin:0}
+.stats{display:flex;gap:12px;flex-wrap:wrap;font-family:var(--f-mono);font-size:12.5px;font-variant-numeric:tabular-nums}
+.stats span{white-space:nowrap}
+.star{color:var(--pick)}
+.course p{margin:0;font-size:14px}
+.course .fit{font-size:13px;color:var(--muted);margin-top:auto;border-top:1px dashed var(--line);padding-top:8px}
+.course a.go{font-family:var(--f-mono);font-size:12.5px;color:var(--accent)}
+.note{font-size:13px;color:var(--muted);max-width:80ch;margin-top:16px}
+/* Plan */
+.plan-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:14px}
+.slot{background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:14px}
+.slot.new{border-color:var(--pick);background:var(--pick-soft)}
+.slot .k{font-family:var(--f-mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.slot p{margin:4px 0 0;font-size:14px}
+.weeks{margin-top:20px;background:var(--sheet);border:1px solid var(--line);border-radius:10px;overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--f-mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:500}
+td.w{font-family:var(--f-mono);white-space:nowrap;font-variant-numeric:tabular-nums}
+/* Journey */
+.jtools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0 16px}
+.jtools button,.st-actions button,.addst button{font-family:var(--f-mono);font-size:12px;background:var(--sheet);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px 10px;cursor:pointer}
+.jmsg{font-size:12px;color:var(--done)}
+.jfallback{width:100%;min-height:180px;font-family:var(--f-mono);font-size:12px;background:var(--sheet);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:14px}
+.lines{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;align-items:start}
+.line{background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:16px 16px 10px;min-width:0}
+.line-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.line-head .k{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.bar{height:6px;border-radius:3px;background:var(--grid);background:var(--line);margin:8px 0 14px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--lc)}
+.track{list-style:none;margin:0;padding:0;position:relative}
+.track::before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:5px;border-radius:3px;background:var(--lc);opacity:.85}
+.zone{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:10px 0 4px 34px;position:relative}
+.st{position:relative;padding-left:34px}
+.st summary{list-style:none;cursor:pointer;display:flex;gap:8px;align-items:center;padding:7px 0;font-weight:500}
+.st summary::-webkit-details-marker{display:none}
+.st summary::before{content:"";position:absolute;left:5px;top:10px;width:17px;height:17px;border-radius:50%;background:var(--sheet);border:4px solid var(--lc);box-sizing:border-box}
+.st.done summary::before{background:var(--lc)}
+.st.mine summary::before{border-style:dashed}
+.st summary .meta{margin-left:auto;font-family:var(--f-mono);font-size:11px;color:var(--muted);white-space:nowrap}
+.st summary .dot{width:7px;height:7px;border-radius:50%;background:var(--pick);flex:none}
+.st[open] summary{color:var(--accent)}
+.st-body{display:grid;gap:8px;padding:0 0 12px}
+.wbref{margin:0;font-family:var(--f-mono);font-size:12px;color:var(--accent);background:var(--accent-soft);border-radius:4px;padding:3px 7px;justify-self:start}
+.st-body .hint{font-size:13px;color:var(--muted);margin:0}
+.st-body label{font-family:var(--f-mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);display:grid;gap:4px}
+.st-body textarea,.st-body input[type=text],.st-body input[type=url],.addst input{font-family:var(--f-body);font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 9px;width:100%;text-transform:none;letter-spacing:0}
+.st-body textarea{min-height:84px;resize:vertical}
+.st-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.st-actions .chk{display:flex;gap:6px;align-items:center;font-family:var(--f-body);font-size:14px;text-transform:none;letter-spacing:0;color:var(--ink)}
+.st-actions .chk input{width:17px;height:17px;accent-color:var(--done)}
+.addst{display:flex;gap:6px;padding:10px 0 4px 34px}
+.addst input{flex:1;min-width:0}
+.foot{margin-top:28px;font-size:12px;color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){.edge,.node rect{transition:stroke .15s,fill .15s}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="applinks"><a href="https://github.com/akashjoshi650/system-design-step-by-step" target="_blank" rel="noopener">Notes repo ↗</a><button type="button" id="installBtn" hidden>⬇ Install app</button><span class="ver">app v1</span></div>
+    <div class="eyebrow">Akash's system design track · checked 28 Nov 2026</div>
+    <h1>System Design Atlas</h1>
+    <p class="lede">Every topic you need, from DNS to LLM serving, laid out as a map with prerequisites. Click any node for what to learn, free resources, and which course section covers it. Tick nodes off as you go; it saves in this browser.</p>
+  </header>
+
+  <nav class="tabs" aria-label="Views">
+    <a href="#map" data-view="map">Syllabus map</a>
+    <a href="#journey" data-view="journey">HLD + LLD journey</a>
+    <a href="#courses" data-view="courses">Udemy courses</a>
+    <a href="#plan" data-view="plan">Where it fits</a>
+    <span class="progress" id="prog"></span>
+  </nav>
+
+  <section class="verdict">
+    <p><b>Top pick:</b> <strong>Software Architecture &amp; Design of Modern Large Scale Systems</strong> by Michael Pogrebinsky. 4.7★ from 19,849 ratings, 8 hours, ₹539 in the current Cyber Monday sale. It teaches the concepts properly instead of drilling interview answers, and it's short enough to finish alongside your AI courses.</p>
+    <p><b>Add later:</b> Frank Kane's <em>Mastering the System Design Interview</em> (4.7★, 15,730 ratings, ₹509, updated July 2026, includes a GenAI/RAG design section and 6 mock interviews) in the month before you interview. Buy only the top pick now.</p>
+  </section>
+
+  <section id="view-map">
+    <div class="map-layout">
+      <div>
+        <div class="graph-box"><svg id="graph" role="img" aria-label="System design syllabus as a prerequisite graph"></svg>
+          <div class="legend">
+            <span><i style="background:var(--sheet);border:1px solid var(--line)"></i>To learn</span>
+            <span><i style="background:var(--done-soft);border:1px solid var(--done)"></i>Done</span>
+            <span><i style="border:1px dashed var(--muted)"></i>AI / LLM track</span>
+            <span>Lines = "learn this first"</span>
+          </div>
+        </div>
+      </div>
+      <aside class="detail" id="detail" aria-live="polite"></aside>
+    </div>
+  </section>
+
+  <section id="view-journey" hidden>
+    <h2>HLD and LLD, station by station</h2>
+    <p class="lede">Two lines, ridden in course order. The HLD line follows the nine sections of Pogrebinsky's course, with the matching page of the course workbook PDF on each station, then topics the course skips and interview case studies. The LLD line follows Prateek Narang's course: SOLID, then patterns, then problems. Open a station, write what you learned in your own words, and mark it done. Add your own stations whenever a course or video teaches something new.</p>
+    <div class="jtools">
+      <button type="button" id="j-copy">Copy all my notes (Markdown)</button>
+      <span id="j-msg" class="jmsg" aria-live="polite"></span>
+    </div>
+    <div class="lines" id="lines"></div>
+    <textarea id="j-fallback" class="jfallback" hidden readonly aria-label="Your notes as Markdown"></textarea>
+  </section>
+
+  <section id="view-courses" hidden>
+    <h2>Udemy system design courses, compared</h2>
+    <p class="lede">Ratings, hours and INR prices read live from Udemy India on 28 Nov 2026 (Cyber Monday sale prices; list price in brackets). Prices change daily, and Udemy sales come back every few weeks, so never pay list price.</p>
+    <div class="filters" id="filters" role="group" aria-label="Filter courses"></div>
+    <div class="shelf" id="shelf"></div>
+    <p class="note">Left out on purpose: very new courses with under 50 ratings (too little signal), QA-focused courses, and general "become an architect" career courses. Rocking System Design is good but leans on AWS; since you picked Azure, map its services using the Azure Architecture Center.</p>
+  </section>
+
+  <section id="view-plan" hidden>
+    <h2>Where system design fits your plan</h2>
+    <p class="lede">You already run four courses. System design doesn't become a fifth. It takes over the DSA slot once you finish Scott Barrett's course, because DSA and system design are the two halves of the same interview loop.</p>
+    <div class="plan-grid">
+      <div class="slot"><div class="k">Slot 1 · main</div><h3>Ed Donner Core Track</h3><p>Unchanged. Feeds the LLM system design phase later.</p></div>
+      <div class="slot"><div class="k">Slot 2</div><h3>PyTorch DL Bootcamp</h3><p>Unchanged.</p></div>
+      <div class="slot"><div class="k">Slot 3</div><h3>Docker + Azure</h3><p>Unchanged. Overlaps nicely with deployment, queues and storage nodes.</p></div>
+      <div class="slot new"><div class="k">Slot 4 · after DSA</div><h3>Scott Barrett DSA → System Design</h3><p>Finish DSA first. Until then, spend one hour a week on free reading only (System Design Primer + ByteByteGo videos). Then switch this slot to Pogrebinsky's course and this map, about 4 hours a week.</p></div>
+    </div>
+    <div class="weeks">
+      <table>
+        <thead><tr><th>Weeks</th><th>Focus (map phase)</th><th>Course</th><th>Proof you did it</th></tr></thead>
+        <tbody>
+          <tr><td class="w">Now → DSA done</td><td>Warm-up: networking, APIs, estimation (Foundations)</td><td>Free only</td><td>Write your own latency-numbers cheat sheet</td></tr>
+          <tr><td class="w">1–3</td><td>Requirements, quality attributes, API design, building blocks</td><td>Pogrebinsky sections 1–4 (workbook p. 1–21)</td><td>Write the requirements, quality attributes and API for one of your own apps</td></tr>
+          <tr><td class="w">4–6</td><td>Data storage at scale, architecture patterns</td><td>Pogrebinsky sections 5–6 (workbook p. 22–32)</td><td>Add Redis caching to a Node app; compare Postgres and Cosmos DB for one of your projects</td></tr>
+          <tr><td class="w">7–8</td><td>Event streams, big data, then the course practice designs</td><td>Pogrebinsky sections 7–9 (workbook p. 33–45)</td><td>Redo the forum and e-commerce designs yourself before watching the solutions</td></tr>
+          <tr><td class="w">9–10</td><td>Beyond the course: caching, consistency, consensus, sagas, rate limits, observability, auth</td><td>Free resources + Docker/Azure course</td><td>Play through the Raft visualisation; build a token-bucket rate limiter in Express</td></tr>
+          <tr><td class="w">11–12</td><td>Low-level design: SOLID, patterns, 5 LLD problems</td><td>Optional: Prateek Narang LLD</td><td>Code LRU cache + parking lot in TypeScript with tests</td></tr>
+          <tr><td class="w">13–15</td><td>HLD case studies (2 per week)</td><td>Pogrebinsky case studies or free Hello Interview</td><td>One diagram + write-up per design in a GitHub repo</td></tr>
+          <tr><td class="w">16–17</td><td>ML and LLM system design: RAG, serving, agents, evals</td><td>Builds on Ed Donner + Frank Kane GenAI section</td><td>Design doc for a RAG app on Azure with cost and latency numbers</td></tr>
+          <tr><td class="w">Before interviews</td><td>Interview framework + mocks</td><td>Frank Kane</td><td>3 timed 45-minute mocks (Pramp or a friend)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">The one book worth buying for the whole journey is <em>Designing Data-Intensive Applications</em> by Martin Kleppmann (2nd edition is out). Read one chapter alongside each map phase rather than cover to cover.</p>
+  </section>
+
+  <p class="foot">Course data from udemy.com (India pricing), read 28 Nov 2026. Saved progress lives only in this browser (key sd-done).</p>
+</div>
+
+<script>
+const PHASES=["Foundations","Building blocks","Distributed systems","Async & data","Reliability & ops","Low-level design","HLD case studies","ML & LLM systems","Interview"];
+const C={pog:"Pogrebinsky (top pick)",fk:"Frank Kane",ck:"CodeKarle (Sandeep Kaul)",pn:"Prateek Narang LLD",pc:"Pogrebinsky Case Studies",ed:"Ed Donner Core Track"};
+const N=[
+ // phase 0
+ {id:"net",p:0,t:"Networking basics",ai:0,d:[],learn:["DNS resolution, TCP vs UDP, ports","HTTP/1.1 vs HTTP/2 vs HTTP/3 (QUIC), keep-alive","TLS handshake, certificates","What a proxy, NAT and CDN edge are"],res:[["High Performance Browser Networking (free book)","https://hpbn.co/"],["Cloudflare Learning Center","https://www.cloudflare.com/learning/"]],c:"Pogrebinsky: network & communication sections"},
+ {id:"api",p:0,t:"API design",ai:0,d:["net"],learn:["REST resource design, status codes, pagination","gRPC + protobuf, GraphQL trade-offs","WebSockets, SSE, long polling","Versioning, idempotency keys"],res:[["Stripe: idempotency","https://stripe.com/blog/idempotency"],["Microsoft REST API guidelines","https://github.com/microsoft/api-guidelines"]],c:"Pogrebinsky: API design section"},
+ {id:"est",p:0,t:"Back-of-envelope maths",ai:0,d:[],learn:["Latency numbers every engineer should know","QPS, storage and bandwidth estimates","Powers of two, 80/20 traffic, peak vs average"],res:[["Interactive latency numbers","https://colin-scott.github.io/personal_website/research/interactive_latency.html"],["System Design Primer: estimation","https://github.com/donnemartin/system-design-primer#back-of-the-envelope-calculations"]],c:"Frank Kane: interview strategies"},
+ {id:"os",p:0,t:"Concurrency basics",ai:0,d:[],learn:["Processes vs threads vs async event loop (you know Node's!)","Locks, race conditions, deadlocks","Connection pools, backpressure"],res:[["Node.js event loop docs","https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick"]],c:"Free resources"},
+ // phase 1
+ {id:"lb",p:1,t:"Load balancers & proxies",ai:0,d:["net"],learn:["L4 vs L7 load balancing","Round robin, least connections, consistent hashing","Health checks, sticky sessions","Reverse proxy, API gateway (Azure Front Door / App Gateway)"],res:[["System Design Primer: load balancer","https://github.com/donnemartin/system-design-primer#load-balancer"],["Azure load-balancing options","https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/load-balancing-overview"]],c:"Pogrebinsky: scalability section"},
+ {id:"cache",p:1,t:"Caching",ai:0,d:["lb"],learn:["Cache-aside, write-through, write-back","Eviction: LRU, LFU, TTL","CDN caching, cache invalidation, stampedes","Redis data types and use cases"],res:[["AWS: caching best practices (vendor-neutral ideas)","https://aws.amazon.com/caching/best-practices/"],["Azure Cache for Redis docs","https://learn.microsoft.com/en-us/azure/azure-cache-for-redis/"]],c:"Pogrebinsky: performance & caching"},
+ {id:"db",p:1,t:"Databases: SQL vs NoSQL",ai:0,d:["api"],learn:["ACID, isolation levels","Indexes (B-tree, LSM), query plans","Document, key-value, wide-column, graph stores","Choosing Postgres vs Cosmos DB vs Mongo"],res:[["Use The Index, Luke (free)","https://use-the-index-luke.com/"],["Azure data store decision guide","https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/data-store-overview"]],c:"Pogrebinsky: databases section"},
+ {id:"repl",p:1,t:"Replication",ai:0,d:["db"],learn:["Leader-follower, multi-leader, leaderless","Sync vs async replication, replication lag","Read replicas, failover"],res:[["DDIA chapter 5 (book)","https://dataintensive.net/"]],c:"Pogrebinsky: reliability section"},
+ {id:"shard",p:1,t:"Sharding & partitioning",ai:0,d:["repl"],learn:["Range vs hash partitioning","Consistent hashing, virtual nodes","Hot partitions, rebalancing"],res:[["Consistent hashing explained (ByteByteGo)","https://www.youtube.com/@ByteByteGo/search?query=consistent%20hashing"]],c:"Pogrebinsky: scalability section"},
+ {id:"blob",p:1,t:"Object storage & CDN",ai:0,d:["cache"],learn:["Blob storage vs file vs block","Pre-signed / SAS URLs, multipart upload","Serving media through a CDN"],res:[["Azure Blob Storage intro","https://learn.microsoft.com/en-us/azure/storage/blobs/storage-blobs-introduction"]],c:"Pogrebinsky: storage"},
+ // phase 2
+ {id:"cap",p:2,t:"CAP & PACELC",ai:0,d:["repl"],learn:["What CAP actually says (and doesn't)","PACELC: latency vs consistency when there's no partition","Where real systems sit"],res:[["Jepsen: consistency models","https://jepsen.io/consistency"]],c:"Pogrebinsky: distributed systems"},
+ {id:"cons",p:2,t:"Consistency models",ai:0,d:["cap"],learn:["Strong, linearizable, sequential, causal, eventual","Read-your-writes, monotonic reads","Quorums (R + W > N)"],res:[["Kleppmann: Distributed Systems lectures","https://www.youtube.com/results?search_query=kleppmann+distributed+systems+lecture"]],c:"Free resources"},
+ {id:"raft",p:2,t:"Consensus & leader election",ai:0,d:["cons"],learn:["Why consensus is hard (FLP intuition)","Raft: terms, log replication, elections","Where it's used: etcd, ZooKeeper, Kafka KRaft"],res:[["Raft visualised (Secret Lives of Data)","https://thesecretlivesofdata.com/raft/"],["Raft site","https://raft.github.io/"]],c:"Free resources"},
+ {id:"txn",p:2,t:"Distributed transactions",ai:0,d:["cons"],learn:["Two-phase commit and its problems","Saga pattern: choreography vs orchestration","Outbox pattern, exactly-once myths"],res:[["Saga pattern (Azure Architecture Center)","https://learn.microsoft.com/en-us/azure/architecture/reference-architectures/saga/saga"],["microservices.io patterns","https://microservices.io/patterns/"]],c:"Pogrebinsky: microservices patterns"},
+ {id:"time",p:2,t:"Time, ordering & IDs",ai:0,d:["cap"],learn:["Clock skew, Lamport and vector clocks","Unique ID generation (Snowflake, UUIDv7)","Idempotency and dedup"],res:[["Kleppmann lectures: time and ordering","https://www.youtube.com/results?search_query=kleppmann+lamport+clocks"]],c:"Free resources"},
+ // phase 3
+ {id:"mq",p:3,t:"Message queues",ai:0,d:["api","os"],learn:["Queue vs pub/sub vs log","At-most / at-least / effectively-once delivery","Dead-letter queues, retries, ordering","Kafka vs RabbitMQ vs Azure Service Bus / Event Hubs"],res:[["Confluent Kafka 101 (free)","https://developer.confluent.io/courses/apache-kafka/events/"],["Azure messaging comparison","https://learn.microsoft.com/en-us/azure/service-bus-messaging/compare-messaging-services"]],c:"Pogrebinsky: async architecture"},
+ {id:"eda",p:3,t:"Event-driven, CQRS, event sourcing",ai:0,d:["mq","txn"],learn:["Events vs commands","CQRS read models","Event sourcing and replay","When NOT to use them"],res:[["CQRS (Azure patterns)","https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs"],["Event sourcing (Azure patterns)","https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing"]],c:"Pogrebinsky: architectural patterns"},
+ {id:"stream",p:3,t:"Batch & stream processing",ai:0,d:["mq"],learn:["MapReduce idea, Spark","Stream processing: windows, watermarks","Lambda vs Kappa architecture"],res:[["DDIA chapters 10–11 (book)","https://dataintensive.net/"]],c:"Frank Kane: working with big data"},
+ {id:"search",p:3,t:"Search & indexing",ai:0,d:["db"],learn:["Inverted index, tokenisation, ranking (BM25)","Elasticsearch / Azure AI Search basics","Typeahead with tries"],res:[["Elasticsearch: how search works","https://www.elastic.co/what-is/elasticsearch"]],c:"Case studies"},
+ // phase 4
+ {id:"rate",p:4,t:"Rate limiting",ai:0,d:["cache"],learn:["Token bucket, leaky bucket, sliding window","Distributed rate limiting with Redis","Where to enforce: gateway vs service"],res:[["Rate limiting (Hello Interview, free)","https://www.hellointerview.com/learn/system-design/problem-breakdowns/distributed-rate-limiter"]],c:"CodeKarle / Pogrebinsky case studies"},
+ {id:"resil",p:4,t:"Resilience patterns",ai:0,d:["lb","mq"],learn:["Timeouts, retries with exponential backoff + jitter","Circuit breaker, bulkhead","Graceful degradation, failover across regions"],res:[["Azure cloud design patterns","https://learn.microsoft.com/en-us/azure/architecture/patterns/"],["Google SRE books (free)","https://sre.google/books/"]],c:"Pogrebinsky: reliability"},
+ {id:"obs",p:4,t:"Observability",ai:0,d:["resil"],learn:["Logs, metrics, traces (OpenTelemetry)","SLIs, SLOs, error budgets","Alerting on symptoms, not causes"],res:[["OpenTelemetry docs","https://opentelemetry.io/docs/"],["Google SRE book: SLOs","https://sre.google/sre-book/service-level-objectives/"]],c:"Free resources"},
+ {id:"sec",p:4,t:"Auth & security",ai:0,d:["api"],learn:["Sessions vs JWT, OAuth 2.0 / OIDC flows","Entra ID (Azure AD) basics","Secrets, encryption at rest/in transit, OWASP top 10"],res:[["OWASP Top 10","https://owasp.org/www-project-top-ten/"],["OAuth 2.0 simplified","https://www.oauth.com/"]],c:"Free resources"},
+ {id:"micro",p:4,t:"Monolith vs microservices",ai:0,d:["eda","resil"],learn:["Modular monolith first","Service boundaries (DDD bounded contexts)","Service discovery, API gateway, service mesh","Blue/green, canary deploys"],res:[["microservices.io","https://microservices.io/"],["Azure microservices guide","https://learn.microsoft.com/en-us/azure/architecture/microservices/"]],c:"Pogrebinsky: architecture styles"},
+ // phase 5
+ {id:"solid",p:5,t:"OOP & SOLID",ai:0,d:[],learn:["Encapsulation, composition over inheritance","SOLID with TypeScript examples","Class and sequence diagrams"],res:[["Refactoring Guru: principles","https://refactoring.guru/refactoring"]],c:"Prateek Narang LLD"},
+ {id:"pat",p:5,t:"Design patterns",ai:0,d:["solid"],learn:["Strategy, Observer, Factory, Builder, Singleton","Adapter, Decorator, Facade","State and Command for workflows"],res:[["Refactoring Guru: design patterns","https://refactoring.guru/design-patterns"]],c:"Prateek Narang LLD"},
+ {id:"lldcs",p:5,t:"LLD problems",ai:0,d:["pat"],learn:["LRU cache, rate limiter class","Parking lot, elevator, vending machine","BookMyShow / Splitwise style booking & ledger"],res:[["awesome-low-level-design (GitHub)","https://github.com/ashishps1/awesome-low-level-design"]],c:"Prateek Narang LLD"},
+ // phase 6
+ {id:"url",p:6,t:"URL shortener & pastebin",ai:0,d:["shard","cache","est"],learn:["ID generation, base62","Read-heavy caching","Analytics on clicks"],res:[["Hello Interview: Bit.ly","https://www.hellointerview.com/learn/system-design/problem-breakdowns/bitly"]],c:"Frank Kane mocks / Pogrebinsky case studies"},
+ {id:"chat",p:6,t:"Chat app (WhatsApp)",ai:0,d:["mq","api","cons"],learn:["WebSocket gateways, presence","Message ordering and delivery receipts","Storing trillions of messages"],res:[["Discord: storing trillions of messages","https://discord.com/blog/how-discord-stores-trillions-of-messages"],["Hello Interview: WhatsApp","https://www.hellointerview.com/learn/system-design/problem-breakdowns/whatsapp"]],c:"CodeKarle case studies"},
+ {id:"feed",p:6,t:"News feed & notifications",ai:0,d:["mq","cache","shard"],learn:["Fan-out on write vs read","Ranking, celebrity problem","Push notification pipeline"],res:[["Hello Interview: news feed","https://www.hellointerview.com/learn/system-design/problem-breakdowns/fb-news-feed"]],c:"CodeKarle case studies"},
+ {id:"video",p:6,t:"Video streaming (YouTube)",ai:0,d:["blob","stream"],learn:["Upload, transcoding pipeline","Adaptive bitrate (HLS/DASH)","CDN strategy"],res:[["Netflix Tech Blog","https://netflixtechblog.com/"]],c:"Pogrebinsky case studies"},
+ {id:"ride",p:6,t:"Ride sharing (Uber)",ai:0,d:["shard","mq"],learn:["Geo-indexing: geohash, quadtree","Matching and dispatch","Surge and location updates at scale"],res:[["Hello Interview: Uber","https://www.hellointerview.com/learn/system-design/problem-breakdowns/uber"]],c:"CodeKarle case studies"},
+ {id:"book",p:6,t:"Ticketing & payments",ai:0,d:["txn","rate"],learn:["Seat holds and double-booking","Idempotent payments, ledgers","Handling flash sales"],res:[["Hello Interview: Ticketmaster","https://www.hellointerview.com/learn/system-design/problem-breakdowns/ticketmaster"]],c:"CodeKarle case studies"},
+ {id:"crawl",p:6,t:"Web crawler & typeahead",ai:0,d:["search","mq"],learn:["Politeness, URL frontier, dedup","Trie-based autocomplete with caching"],res:[["System Design Primer: solutions","https://github.com/donnemartin/system-design-primer#system-design-interview-questions-with-solutions"]],c:"Pogrebinsky case studies"},
+ // phase 7
+ {id:"mlsd",p:7,t:"ML system design framework",ai:1,d:["stream","db"],learn:["Framing: objective, metrics (offline vs online)","Data pipeline, feature store, training vs serving skew","A/B testing, monitoring drift"],res:[["Chip Huyen: ML systems design (free)","https://huyenchip.com/machine-learning-systems-design/toc.html"]],c:"Free resources (+ your PyTorch course)"},
+ {id:"recsys",p:7,t:"Recommendation systems",ai:1,d:["mlsd","feed"],learn:["Candidate generation → ranking → re-ranking","Embeddings and two-tower models","Cold start, feedback loops"],res:[["Eugene Yan: RecSys writing","https://eugeneyan.com/writing/"]],c:"Free resources"},
+ {id:"vec",p:7,t:"Vector search",ai:1,d:["search"],learn:["Embeddings, cosine similarity","ANN indexes: HNSW, IVF","pgvector vs Azure AI Search vs dedicated vector DBs"],res:[["Pinecone: vector search learning series","https://www.pinecone.io/learn/"]],c:"Ed Donner Core Track (RAG weeks)"},
+ {id:"rag",p:7,t:"RAG systems",ai:1,d:["vec","cache"],learn:["Chunking, hybrid search, re-ranking","Freshness and permissions on documents","Evaluating retrieval and answers"],res:[["Eugene Yan: patterns for LLM systems","https://eugeneyan.com/writing/llm-patterns/"]],c:"Frank Kane: Designing GenAI systems + Ed Donner"},
+ {id:"serve",p:7,t:"LLM serving & cost",ai:1,d:["lb","rag"],learn:["Batching, KV cache, streaming tokens","Prompt caching, model routing","Latency and token cost budgets, rate limits per tenant"],res:[["vLLM docs","https://docs.vllm.ai/"],["Azure OpenAI architecture guidance","https://learn.microsoft.com/en-us/azure/architecture/ai-ml/"]],c:"Free resources"},
+ {id:"agent",p:7,t:"Agents, evals & guardrails",ai:1,d:["rag","obs"],learn:["Workflows vs agents, tool calling","Eval sets, LLM-as-judge, tracing","Guardrails, prompt injection defence"],res:[["Anthropic: Building effective agents","https://www.anthropic.com/research/building-effective-agents"]],c:"Ed Donner Core Track (agents) + Frank Kane"},
+ // phase 8
+ {id:"frame",p:8,t:"Interview framework",ai:0,d:["url","lldcs"],learn:["Requirements → estimates → API → data model → high-level → deep dives → bottlenecks","Talk trade-offs out loud","Time-boxing a 45-minute round"],res:[["Hello Interview: delivery framework","https://www.hellointerview.com/learn/system-design/in-a-hurry/delivery"]],c:"Frank Kane: interview strategies"},
+ {id:"mock",p:8,t:"Mock interviews",ai:0,d:["frame","chat","feed","agent"],learn:["3+ timed mocks with feedback","Re-draw your weakest design a week later","Keep a mistakes log"],res:[["Pramp (free peer mocks)","https://www.pramp.com/"]],c:"Frank Kane: 6 mock interviews"}
+];
+const COURSES=[
+ {top:1,tags:["fundamentals"],t:"Software Architecture & Design of Modern Large Scale Systems",by:"Michael Pogrebinsky",r:4.7,n:"19,849",h:8,pr:"₹539",lp:"₹3,459",url:"https://www.udemy.com/courses/search/?q=Software%20Architecture%20%26%20Design%20of%20Modern%20Large%20Scale%20Systems",why:"Concept-first: scalability, reliability, databases, async, architecture patterns. Clear, short, no filler.",fit:"Your main system design course. Matches phases 1–4 of the map."},
+ {tags:["interview","ai"],t:"Mastering the System Design Interview",by:"Frank Kane (ex-Amazon hiring manager)",r:4.7,n:"15,730",h:5,pr:"₹509",lp:"₹3,289",url:"https://www.udemy.com/course/system-design-interview-prep/",upd:"Updated Jul 2026",why:"Interview strategy, 6 mock interviews, and a new section on designing GenAI systems with RAG and agents.",fit:"Buy in the month before interviews. Assumes you already know the basics."},
+ {tags:["interview","case"],t:"System Design Interview Guide for Software Architecture",by:"Sandeep Kaul, CodeKarle",r:4.6,n:"3,321",h:8,pr:"₹569",lp:"₹3,649",url:"https://www.udemy.com/courses/search/?q=System%20Design%20Interview%20Guide%20for%20Software%20Architecture",why:"Long, whiteboard-style walkthroughs of real products (Uber, WhatsApp, Amazon, Netflix). Popular with Indian product-company candidates.",fit:"Alternative to Frank Kane if you want deeper case studies over interview tips."},
+ {tags:["lld"],t:"Low Level System Design, Design Patterns & SOLID Principles",by:"Prateek Narang (Google)",r:4.4,n:"2,534",h:9,pr:"₹519",lp:"₹3,129",url:"https://www.udemy.com/courses/search/?q=Low%20Level%20System%20Design%20Prateek%20Narang",why:"SOLID, patterns and machine-coding style LLD problems.",fit:"Indian product companies (Flipkart, Swiggy, Razorpay) often run an LLD round. Add only if you're targeting them."},
+ {tags:["case"],t:"Software Architecture & System Design Practical Case Studies",by:"Michael Pogrebinsky",r:4.8,n:"2,647",h:4,pr:"₹589",lp:"₹849",url:"https://www.udemy.com/courses/search/?q=Software%20Architecture%20%26%20System%20Design%20Practical%20Case%20Studies",why:"Same teacher as the top pick, applied to full designs.",fit:"Natural follow-on to the top pick for phase 6. Optional; free Hello Interview breakdowns cover similar ground."},
+ {tags:["fundamentals"],t:"Software Architecture & Technology of Large-Scale Systems",by:"Anurag Yadav, NewTechWays",r:4.5,n:"8,461",h:25.5,pr:"₹639",lp:"₹4,129",url:"https://www.udemy.com/courses/search/?q=Software%20Architecture%20%26%20Technology%20of%20Large-Scale%20Systems",why:"Very deep on the technology stack behind large systems.",fit:"Great but 25 hours. Too heavy next to your four courses; keep for later."},
+ {tags:["fundamentals","interview"],t:"Mastering System Design: From Basics to Cracking Interviews",by:"Rahul Rajat Singh",r:4.5,n:"3,550",h:21,pr:"₹519",lp:"₹799",url:"https://www.udemy.com/courses/search/?q=Mastering%20System%20Design%20From%20Basics%20to%20Cracking%20Interviews",why:"Bestseller that goes from zero to interview level in one course.",fit:"Good single-course option if you prefer slow and thorough over short."},
+ {tags:["interview","case"],t:"System Design Masterclass (2026) | From FAANG Insiders",by:"Sweet Codey team",r:4.6,n:"1,623",h:11.5,pr:"₹509",lp:"₹3,109",url:"https://www.udemy.com/courses/search/?q=System%20Design%20Masterclass%202026%20Sweet%20Codey",why:"Repeatable interview template applied to many designs.",fit:"Solid interview alternative; smaller rating count than Frank Kane."},
+ {tags:["fundamentals"],t:"Rocking System Design",by:"Rajdeep Saha (ex-AWS)",r:4.5,n:"3,249",h:9.5,pr:"₹509",lp:"₹3,289",url:"https://www.udemy.com/courses/search/?q=Rocking%20System%20Design",why:"Practical, cloud-native angle with real service choices.",fit:"AWS-flavoured. You chose Azure, so it's a lower priority for you."},
+ {tags:["ai","interview"],t:"2027 Mastering Gen AI System Design Interviews",by:"Laxmi Kant, KGP Talkie",r:4.8,n:"44",h:4.5,pr:"price not shown",lp:"",url:"https://www.udemy.com/course/mastering-genai-system-design-interviews/",why:"Focused on GenAI system design questions.",fit:"Only 44 ratings, so less proven. Frank Kane's GenAI section plus free resources cover phase 7 for now."}
+];
+
+let done=new Set();try{done=new Set(JSON.parse(localStorage.getItem("sd-done")||"[]"))}catch(e){}
+const save=()=>{try{localStorage.setItem("sd-done",JSON.stringify([...done]))}catch(e){}};
+const byId=Object.fromEntries(N.map(n=>[n.id,n]));
+let sel="net";
+
+// layout
+const COLW=176, NODEW=150, NODEH=40, ROWH=58, TOP=44, LEFT=14;
+const cols=PHASES.map(()=>[]);N.forEach(n=>cols[n.p].push(n));
+const maxRows=Math.max(...cols.map(c=>c.length));
+cols.forEach(c=>c.forEach((n,i)=>{const off=(maxRows-c.length)*ROWH/2;n.x=LEFT+n.p*COLW;n.y=TOP+off+i*ROWH}));
+const W=LEFT*2+PHASES.length*COLW-(COLW-NODEW), H=TOP+maxRows*ROWH+10;
+const svg=document.getElementById("graph");
+svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.setAttribute("width",W);svg.setAttribute("height",H);
+const NS="http://www.w3.org/2000/svg";
+const el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+PHASES.forEach((p,i)=>{
+  if(i%2===0)svg.appendChild(el("rect",{class:"phase-band",x:LEFT+i*COLW-8,y:4,width:NODEW+16,height:H-8,rx:8}));
+  const t=el("text",{class:"phase-label",x:LEFT+i*COLW,y:24});t.textContent=`${i} · ${p}`;svg.appendChild(t);
+});
+const edges=[];
+N.forEach(n=>n.d.forEach(dep=>{const a=byId[dep];const x1=a.x+NODEW,y1=a.y+NODEH/2,x2=n.x,y2=n.y+NODEH/2;
+  let dpath;if(a.p===n.p){dpath=`M${a.x+NODEW/2},${a.y+NODEH} L${n.x+NODEW/2},${n.y}`}else{const mx=(x1+x2)/2;dpath=`M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`}
+  const e=el("path",{class:"edge",d:dpath});e.dataset.from=dep;e.dataset.to=n.id;svg.appendChild(e);edges.push(e)}));
+function wrap(t,max){const w=t.split(" ");const lines=[];let cur="";w.forEach(x=>{if((cur+" "+x).trim().length>max){lines.push(cur.trim());cur=x}else cur+=" "+x});lines.push(cur.trim());return lines.slice(0,2)}
+N.forEach(n=>{
+  const g=el("g",{class:"node"+(n.ai?" ai":""),tabindex:0,role:"button","aria-label":n.t});g.dataset.id=n.id;
+  g.appendChild(el("rect",{x:n.x,y:n.y,width:NODEW,height:NODEH,rx:7}));
+  const lines=wrap(n.t,22);lines.forEach((l,i)=>{const t=el("text",{x:n.x+10,y:n.y+(lines.length===1?NODEH/2+4:16+i*14)});t.textContent=l;g.appendChild(t)});
+  g.addEventListener("click",()=>pick(n.id));
+  g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(n.id)}});
+  svg.appendChild(g);n.g=g;
+});
+function paint(){
+  N.forEach(n=>{n.g.classList.toggle("done",done.has(n.id));n.g.classList.toggle("sel",n.id===sel)});
+  edges.forEach(e=>e.classList.toggle("hot",e.dataset.to===sel||e.dataset.from===sel));
+  document.getElementById("prog").textContent=`${done.size} / ${N.length} topics done`;
+}
+function pick(id){sel=id;const n=byId[id];
+  const pre=n.d.map(d=>byId[d].t).join(", ")||"None, start here";
+  const next=N.filter(x=>x.d.includes(id)).map(x=>x.t).join(", ")||"End of a branch";
+  const D=document.getElementById("detail");
+  D.innerHTML=`<div class="tag">Phase ${n.p} · ${PHASES[n.p]}${n.ai?" · AI track":""}</div><h3>${n.t}</h3>
+  <div class="sub">What to learn</div><ul>${n.learn.map(l=>`<li>${l}</li>`).join("")}</ul>
+  <div class="sub">Free resources</div><ul>${n.res.map(r=>`<li><a href="${r[1]}" target="_blank" rel="noopener">${r[0]}</a></li>`).join("")}</ul>
+  <div class="sub">Course coverage</div><div class="where">${n.c}</div>
+  <div class="sub">Learn first</div><div>${pre}</div>
+  <div class="sub">Unlocks</div><div>${next}</div>
+  <label class="check"><input type="checkbox" id="chk-${n.id}" ${done.has(id)?"checked":""}> I can explain this without notes</label>`;
+  D.querySelector("input").addEventListener("change",e=>{e.target.checked?done.add(id):done.delete(id);save();paint()});
+  paint();
+}
+pick(sel);
+
+// courses
+const FILTERS=[["all","All"],["fundamentals","Fundamentals"],["interview","Interview prep"],["case","Case studies"],["lld","Low-level design"],["ai","AI / GenAI"]];
+let f="all";
+const fb=document.getElementById("filters");
+FILTERS.forEach(([k,l])=>{const b=document.createElement("button");b.textContent=l;b.dataset.k=k;b.addEventListener("click",()=>{f=k;drawCourses()});fb.appendChild(b)});
+function drawCourses(){
+  fb.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===f));
+  document.getElementById("shelf").innerHTML=COURSES.filter(c=>f==="all"||c.tags.includes(f)).map(c=>`
+  <article class="course${c.top?" top":""}">
+    <span class="badge">${c.top?"Top pick":c.tags.map(t=>FILTERS.find(x=>x[0]===t)[1]).join(" · ")}</span>
+    <h3>${c.t}</h3><p class="by">${c.by}</p>
+    <div class="stats"><span><span class="star">★</span> ${c.r} (${c.n})</span><span>${c.h} h</span><span>${c.pr}${c.lp?` <s style="color:var(--muted)">${c.lp}</s>`:""}</span>${c.upd?`<span>${c.upd}</span>`:""}</div>
+    <p>${c.why}</p>
+    <div class="fit"><strong>For you:</strong> ${c.fit}</div>
+    <a class="go" href="${c.url}" target="_blank" rel="noopener">Open on Udemy ↗</a>
+  </article>`).join("");
+}
+drawCourses();
+
+// journey: two metro lines
+const LINES=[
+ {id:"hld",name:"HLD line",course:"Pogrebinsky course order",color:"var(--accent)",zones:[
+  ["1 · Requirements & architectural drivers",[["h-req","Requirements & architectural drivers","est","Feature requirements, use cases and sequence diagrams, quality attributes, system constraints.","1–4"]]],
+  ["2 · Quality attributes",[["h-perf","Performance","est","Response time = processing + waiting time, throughput, percentiles and tail latency.","5–6"],["h-scale","Scalability","lb","Vertical, horizontal and team (organisational) scalability.","7"],["h-resil","Availability & fault tolerance","resil","Availability = MTBF / (MTBF + MTTR), redundancy, failure detection, recovery.","8–10"],["h-sla","SLA, SLO, SLI","obs","What you promise, what you aim for, what you measure.","11"]]],
+  ["3 · API design",[["h-net","API design: RPC & REST","api","API design principles, RPC vs REST, resources, methods and status codes.","12–15"]]],
+  ["4 · Architectural building blocks",[["h-lb","DNS, load balancing & GSLB","lb","DNS load balancing, L4 vs L7, global server load balancing across regions.","16–17"],["h-mq","Message brokers","mq","Async communication, decoupling, buffering traffic peaks.","18"],["h-gw","API gateway","micro","One entry point: routing, auth, rate limits, caching.","19–20"],["h-cdn","CDN","blob","Edge caching of static and dynamic content, push vs pull.","21"]]],
+  ["5 · Data storage at global scale",[["h-db","Relational databases & ACID","db","Tables, schemas, transactions and when SQL fits.","22"],["h-nosql","Non-relational databases","db","Key-value, document, graph stores and their trade-offs.","23"],["h-shard","Indexing, replication & sharding","shard","Techniques that improve database performance, availability and scalability.","24–25"],["h-cap","CAP theorem","cap","Consistency vs availability when the network partitions.","26"],["h-blob","Unstructured data storage","blob","Object storage and distributed file systems for blobs and media.","27"]]],
+  ["6 · Software architecture patterns",[["h-tier","Multi-tier architecture","micro","Presentation, business and data tiers.","28"],["h-micro","Microservices","micro","Benefits, costs and boundaries of microservices.","29"],["h-eda","Event-driven architecture","eda","Events, event sourcing and CQRS.","30–32"]]],
+  ["7 · Processing infinite event streams",[["h-stream","Tumbling & session windows","stream","Event-stream processing with tumbling and session window strategies.","33–36"]]],
+  ["8 · Big data patterns",[["h-bigdata","Batch, real-time & Lambda architecture","stream","Big data processing strategies and the Lambda architecture.","37–38"]]],
+  ["9 · Course practice designs",[["h-forum","Discussion forum design","feed","Requirements and API, functional diagram, final architecture.","39–41"],["h-shop","E-commerce marketplace design","book","Requirements and sequence diagram, functional diagram, final architecture.","42–45"]]],
+  ["Beyond the course (free resources)",[["h-cache","Caching","cache","Cache-aside, eviction, invalidation, Redis."],["h-cons","Consistency models","cons","Strong vs eventual, quorums, read-your-writes."],["h-raft","Consensus","raft","Raft, leader election."],["h-txn","Transactions & sagas","txn","2PC, saga, outbox pattern."],["h-rate","Rate limiting","rate","Token bucket, sliding window."],["h-obs","Observability","obs","Logs, metrics, traces."],["h-sec","Auth & security","sec","OAuth/OIDC, JWT, Entra ID."]]],
+  ["Interview case studies",[["h-url","URL shortener","url",""],["h-chat","Chat app","chat",""],["h-feed","News feed","feed",""],["h-video","Video streaming","video",""],["h-ride","Ride sharing","ride",""],["h-book","Ticketing & payments","book",""]]],
+  ["AI systems",[["h-rag","RAG system","rag",""],["h-serve","LLM serving & cost","serve",""]]]
+ ]},
+ {id:"lld",name:"LLD line",course:"Prateek Narang LLD",color:"var(--pick)",zones:[
+  ["Foundations",[["l-oop","OOP refresher","solid","Encapsulation, abstraction, inheritance vs composition."],["l-uml","Class & sequence diagrams","solid","Draw before you code."]]],
+  ["SOLID",[["l-srp","S: Single responsibility","solid","One reason to change."],["l-ocp","O: Open/closed","solid","Extend without editing."],["l-lsp","L: Liskov substitution","solid","Subtypes must behave like their parent."],["l-isp","I: Interface segregation","solid","Small, focused interfaces."],["l-dip","D: Dependency inversion","solid","Depend on abstractions; inject dependencies."]]],
+  ["Creational patterns",[["l-single","Singleton","pat",""],["l-factory","Factory & Abstract Factory","pat",""],["l-builder","Builder","pat",""]]],
+  ["Structural patterns",[["l-adapter","Adapter","pat",""],["l-decor","Decorator","pat",""],["l-facade","Facade & Proxy","pat",""]]],
+  ["Behavioural patterns",[["l-strat","Strategy","pat",""],["l-obs","Observer","pat",""],["l-state","State","pat",""],["l-cmd","Command","pat",""]]],
+  ["LLD problems",[["l-lru","LRU cache","lldcs",""],["l-park","Parking lot","lldcs",""],["l-elev","Elevator","lldcs",""],["l-bms","BookMyShow","lldcs",""],["l-split","Splitwise","lldcs",""],["l-rl","Rate limiter class","lldcs",""]]]
+ ]}
+];
+let J={};try{J=JSON.parse(localStorage.getItem("sd-journey")||"{}")}catch(e){}
+J.st=J.st||{};J.mine=J.mine||{hld:[],lld:[]};
+if(J.st["h-repl"]){if(!J.st["h-shard"])J.st["h-shard"]=J.st["h-repl"];delete J.st["h-repl"]}
+const saveJ=()=>{try{localStorage.setItem("sd-journey",JSON.stringify(J))}catch(e){}};
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let openSt=null;
+function stationsOf(L){const out=[];L.zones.forEach(([z,s])=>{out.push({zone:z});s.forEach(([id,t,map,hint,wb])=>out.push({id,t,map,hint,wb}))});
+  if(J.mine[L.id].length){out.push({zone:"My stations"});J.mine[L.id].forEach(m=>out.push({id:m.id,t:m.t,mine:1,hint:"Your own station."}))}return out}
+function drawLines(){
+  document.getElementById("lines").innerHTML=LINES.map(L=>{
+    const st=stationsOf(L).filter(x=>x.id),dn=st.filter(x=>J.st[x.id]?.done).length,pct=st.length?Math.round(dn/st.length*100):0;
+    return `<div class="line" style="--lc:${L.color}">
+      <div class="line-head"><h3>${L.name}</h3><span class="k">${L.course} · ${dn}/${st.length}</span></div>
+      <div class="bar"><i style="width:${pct}%"></i></div>
+      <ul class="track">${stationsOf(L).map(x=>x.zone?`<li class="zone">${esc(x.zone)}</li>`:station(x,L)).join("")}</ul>
+      <form class="addst" data-line="${L.id}"><input type="text" id="add-${L.id}" placeholder="New station, e.g. Bloom filters" aria-label="New ${L.name} station" maxlength="60"><button type="submit">Add</button></form>
+    </div>`}).join("");
+  bindLines();
+}
+function station(x,L){const s=J.st[x.id]||{};const has=s.note||s.take;
+  return `<li><details class="st${s.done?" done":""}${x.mine?" mine":""}" data-id="${x.id}" ${openSt===x.id?"open":""}>
+   <summary>${esc(x.t)}${has?'<span class="dot" title="Has notes"></span>':""}<span class="meta">${s.done&&s.date?s.date:(x.wb?"p. "+x.wb:"")}</span></summary>
+   <div class="st-body">
+    ${x.wb?`<p class="wbref">Course workbook p. ${x.wb}</p>`:""}
+    ${x.hint?`<p class="hint">${esc(x.hint)}</p>`:""}
+    <label>Key takeaway (one line)<input type="text" id="tk-${x.id}" data-f="take" value="${esc(s.take)}" placeholder="The one thing to remember"></label>
+    <label>My notes<textarea id="nt-${x.id}" data-f="note" placeholder="Explain it in your own words, trade-offs, a diagram idea, a mistake you made">${esc(s.note)}</textarea></label>
+    <label>Proof link<input type="url" id="pf-${x.id}" data-f="proof" value="${esc(s.proof)}" placeholder="GitHub repo, diagram or write-up"></label>
+    <div class="st-actions">
+      <label class="chk"><input type="checkbox" id="dn-${x.id}" data-f="done" ${s.done?"checked":""}> Done</label>
+      ${x.map?`<button type="button" data-map="${x.map}">Open on map</button>`:""}
+      ${x.mine?`<button type="button" data-del="${x.id}" data-line="${L.id}">Remove station</button>`:""}
+    </div>
+   </div></details></li>`}
+function bindLines(){
+  const root=document.getElementById("lines");
+  root.querySelectorAll("details.st").forEach(d=>d.addEventListener("toggle",()=>{if(d.open)openSt=d.dataset.id;else if(openSt===d.dataset.id)openSt=null}));
+  root.querySelectorAll("[data-f]").forEach(inp=>{
+    const id=inp.closest(".st").dataset.id;
+    const ev=inp.type==="checkbox"?"change":"input";
+    inp.addEventListener(ev,()=>{const s=J.st[id]=J.st[id]||{};
+      if(inp.type==="checkbox"){s.done=inp.checked;s.date=inp.checked?new Date().toLocaleDateString("en-IN",{day:"numeric",month:"short"}):"";
+        const st=findStation(id);if(st&&st.map){/* finishing every station on a map topic ticks that topic */const all=allStations().filter(z=>z.map===st.map);if(all.every(z=>J.st[z.id]?.done))done.add(st.map);else done.delete(st.map);save();paint()}
+        saveJ();drawLines()}
+      else{s[inp.dataset.f]=inp.value;saveJ();const sum=inp.closest(".st").querySelector("summary");if(!sum.querySelector(".dot")&&(s.note||s.take))sum.insertBefore(Object.assign(document.createElement("span"),{className:"dot",title:"Has notes"}),sum.querySelector(".meta"))}
+    })});
+  root.querySelectorAll("[data-map]").forEach(b=>b.addEventListener("click",()=>{location.hash="map";pick(b.dataset.map);document.getElementById("graph").querySelector(`[data-id="${b.dataset.map}"]`)?.scrollIntoView({block:"nearest",inline:"center"})}));
+  root.querySelectorAll("[data-del]").forEach(b=>b.addEventListener("click",()=>{const L=b.dataset.line;J.mine[L]=J.mine[L].filter(m=>m.id!==b.dataset.del);delete J.st[b.dataset.del];saveJ();drawLines()}));
+  root.querySelectorAll("form.addst").forEach(fm=>fm.addEventListener("submit",e=>{e.preventDefault();const inp=fm.querySelector("input");const t=inp.value.trim();if(!t)return;
+    const id="m-"+Date.now().toString(36);J.mine[fm.dataset.line].push({id,t});openSt=id;saveJ();drawLines()}));
+}
+const allStations=()=>LINES.flatMap(L=>stationsOf(L).filter(x=>x.id));
+const findStation=id=>allStations().find(x=>x.id===id);
+document.getElementById("j-copy").addEventListener("click",()=>{
+  const md=LINES.map(L=>`# ${L.name}\n`+stationsOf(L).map(x=>{if(x.zone)return `\n## ${x.zone}`;const s=J.st[x.id]||{};
+    return `- [${s.done?"x":" "}] **${x.t}**${x.wb?` (WB p. ${x.wb})`:""}${s.take?` — ${s.take}`:""}${s.note?`\n  ${s.note.replace(/\n/g,"\n  ")}`:""}${s.proof?`\n  Proof: ${s.proof}`:""}`}).join("\n")).join("\n\n");
+  const msg=document.getElementById("j-msg"),fb=document.getElementById("j-fallback");
+  const showFallback=()=>{fb.value=md;fb.hidden=false;fb.select();msg.textContent="Copy blocked here, so the notes are in the box below. Select all and copy."};
+  try{navigator.clipboard.writeText(md).then(()=>{msg.textContent="Copied. Paste into Notion, Obsidian or a GitHub README.";fb.hidden=true},showFallback)}catch(e){showFallback()}
+});
+drawLines();
+
+// routing
+const VIEWS=["map","journey","courses","plan"];
+function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):"map";
+  VIEWS.forEach(x=>{document.getElementById("view-"+x).hidden=x!==v});
+  document.querySelectorAll("nav.tabs a").forEach(a=>a.toggleAttribute("aria-current",false));
+  document.querySelector(`nav.tabs a[data-view="${v}"]`).setAttribute("aria-current","page");}
+window.addEventListener("hashchange",route);route();
+</script>
+
+<script>
+/* PWA: offline service worker + install button (needs http/https, not file://) */
+(function(){
+  var deferred=null, btn=document.getElementById('installBtn');
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;btn.hidden=false});
+  btn.addEventListener('click',function(){if(!deferred)return;deferred.prompt();deferred.userChoice.finally(function(){deferred=null;btn.hidden=true})});
+  window.addEventListener('appinstalled',function(){btn.hidden=true});
+  if('serviceWorker' in navigator && /^https?:/.test(location.protocol)){
+    window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(r){r.update()}).catch(function(){})});
+    var hadCtrl=!!navigator.serviceWorker.controller, reloaded=false;
+    navigator.serviceWorker.addEventListener('controllerchange',function(){if(hadCtrl&&!reloaded){reloaded=true;location.reload()}});
+  }
+})();
+</script>
+</body>
+</html>
