@@ -144,32 +144,80 @@ td.w{font-family:var(--f-mono);white-space:nowrap;font-variant-numeric:tabular-n
 .st-actions .chk input{width:17px;height:17px;accent-color:var(--done)}
 .addst{display:flex;gap:6px;padding:10px 0 4px 34px}
 .addst input{flex:1;min-width:0}
+/* Station by station */
+.ride-top{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{font-family:var(--f-mono);font-size:13px;background:var(--sheet);color:var(--muted);border:0;padding:8px 14px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--sheet)}
+.ride-count{font-family:var(--f-mono);font-size:12px;color:var(--muted);margin-left:auto}
+.strip-wrap{background:var(--sheet);border:1px solid var(--line);border-radius:10px;overflow-x:auto;margin-bottom:16px}
+.strip-wrap svg{display:block}
+.sdot{cursor:pointer}
+.sdot circle{fill:var(--sheet);stroke:var(--lc);stroke-width:3}
+.sdot.done circle{fill:var(--lc)}
+.sdot.cur circle{stroke:var(--ink);stroke-width:3.5}
+.sdot text{fill:var(--muted);font-family:var(--f-mono);font-size:10px}
+.sdot.cur text{fill:var(--ink);font-weight:600}
+.sdot:focus{outline:none}.sdot:focus-visible circle{stroke:var(--accent);stroke-width:4}
+.ride-card{background:var(--sheet);border:1px solid var(--line);border-top:5px solid var(--lc);border-radius:10px;padding:20px;display:grid;gap:12px;max-width:820px}
+.ride-card .eb{font-family:var(--f-mono);font-size:12px;letter-spacing:.04em;color:var(--muted)}
+.ride-card h2{font-size:clamp(24px,4vw,32px);margin:0}
+.ride-card .hint{margin:0;color:var(--muted);max-width:70ch}
+.ride-card ul{margin:0;padding-left:18px}
+.ride-card a{color:var(--accent)}
+.ride-card label{font-family:var(--f-mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);display:grid;gap:4px}
+.ride-card textarea,.ride-card input[type=text],.ride-card input[type=url]{font-family:var(--f-body);font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;width:100%;text-transform:none;letter-spacing:0}
+.ride-card textarea{min-height:140px;resize:vertical}
+.ride-card .sub{font-family:var(--f-mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.ride-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ride-actions a,.ride-actions button{font-family:var(--f-mono);font-size:12.5px;text-decoration:none;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:7px 11px;cursor:pointer}
+.ride-actions .chk{display:flex;gap:6px;align-items:center;font-family:var(--f-body);font-size:15px;font-weight:600;color:var(--ink);text-transform:none;letter-spacing:0;margin-right:auto}
+.ride-actions .chk input{width:19px;height:19px;accent-color:var(--done)}
+.ride-nav{display:flex;justify-content:space-between;gap:10px;border-top:1px dashed var(--line);padding-top:12px;flex-wrap:wrap}
+.ride-nav button{font-family:var(--f-body);font-size:14px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px 14px;cursor:pointer;max-width:48%;text-align:left}
+.ride-nav button.next{text-align:right;margin-left:auto;border-color:var(--lc)}
+.ride-nav button:disabled{opacity:.45;cursor:default}
+.ride-nav small{display:block;font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+.ghlink{font-family:var(--f-mono);font-size:12px;color:var(--accent);border:1px solid var(--line);border-radius:6px;padding:6px 10px;text-decoration:none}
 .foot{margin-top:28px;font-size:12px;color:var(--muted)}
 @media (prefers-reduced-motion:no-preference){.edge,.node rect{transition:stroke .15s,fill .15s}}
 </style>
 
 <div class="wrap">
   <header class="top">
-    <div class="applinks"><a href="https://github.com/akashjoshi650/system-design-step-by-step" target="_blank" rel="noopener">Notes repo ↗</a><button type="button" id="installBtn" hidden>⬇ Install app</button><span class="ver">app v1</span></div>
+    <div class="applinks"><a href="https://github.com/akashjoshi650/system-design-step-by-step" target="_blank" rel="noopener">Notes repo ↗</a><button type="button" id="installBtn" hidden>⬇ Install app</button><span class="ver">app v2</span></div>
     <div class="eyebrow">Akash's system design track · checked 28 Nov 2026</div>
     <h1>System Design Atlas</h1>
-    <p class="lede">Every topic you need, from DNS to LLM serving, laid out as a map with prerequisites. Click any node for what to learn, free resources, and which course section covers it. Tick nodes off as you go; it saves in this browser.</p>
+    <p class="lede">Two metro lines, HLD and LLD, ridden one station at a time. At each station: learn it, write your takeaway and notes from memory, add proof, tick it done, then move to the next. Everything saves in this browser.</p>
   </header>
 
   <nav class="tabs" aria-label="Views">
+    <a href="#ride" data-view="ride">Station by station</a>
+    <a href="#journey" data-view="journey">All stations</a>
     <a href="#map" data-view="map">Syllabus map</a>
-    <a href="#journey" data-view="journey">HLD + LLD journey</a>
     <a href="#courses" data-view="courses">Udemy courses</a>
     <a href="#plan" data-view="plan">Where it fits</a>
     <span class="progress" id="prog"></span>
   </nav>
 
-  <section class="verdict">
+  <section class="verdict" id="verdict">
     <p><b>Top pick:</b> <strong>Software Architecture &amp; Design of Modern Large Scale Systems</strong> by Michael Pogrebinsky. 4.7★ from 19,849 ratings, 8 hours, ₹539 in the current Cyber Monday sale. It teaches the concepts properly instead of drilling interview answers, and it's short enough to finish alongside your AI courses.</p>
     <p><b>Add later:</b> Frank Kane's <em>Mastering the System Design Interview</em> (4.7★, 15,730 ratings, ₹509, updated July 2026, includes a GenAI/RAG design section and 6 mock interviews) in the month before you interview. Buy only the top pick now.</p>
   </section>
 
-  <section id="view-map">
+  <section id="view-ride" hidden>
+    <div class="ride-top">
+      <div class="seg" role="group" aria-label="Choose a line">
+        <button type="button" data-ride="hld">HLD line</button>
+        <button type="button" data-ride="lld">LLD line</button>
+      </div>
+      <span class="ride-count" id="ride-count"></span>
+    </div>
+    <div class="strip-wrap" id="strip-wrap"><svg id="strip" role="img" aria-label="Stations on this line"></svg></div>
+    <article class="ride-card" id="ride-card" aria-live="polite"></article>
+  </section>
+
+  <section id="view-map" hidden>
     <div class="map-layout">
       <div>
         <div class="graph-box"><svg id="graph" role="img" aria-label="System design syllabus as a prerequisite graph"></svg>
@@ -432,6 +480,7 @@ function station(x,L){const s=J.st[x.id]||{};const has=s.note||s.take;
     <div class="st-actions">
       <label class="chk"><input type="checkbox" id="dn-${x.id}" data-f="done" ${s.done?"checked":""}> Done</label>
       ${x.map?`<button type="button" data-map="${x.map}">Open on map</button>`:""}
+      ${STPATH[x.id]?`<a class="ghlink" href="${STPATH[x.id]}" target="_blank" rel="noopener">Notes on GitHub ↗</a>`:""}
       ${x.mine?`<button type="button" data-del="${x.id}" data-line="${L.id}">Remove station</button>`:""}
     </div>
    </div></details></li>`}
@@ -461,11 +510,69 @@ document.getElementById("j-copy").addEventListener("click",()=>{
   const showFallback=()=>{fb.value=md;fb.hidden=false;fb.select();msg.textContent="Copy blocked here, so the notes are in the box below. Select all and copy."};
   try{navigator.clipboard.writeText(md).then(()=>{msg.textContent="Copied. Paste into Notion, Obsidian or a GitHub README.";fb.hidden=true},showFallback)}catch(e){showFallback()}
 });
+// station by station
+const REPO="https://github.com/akashjoshi650/system-design-step-by-step/tree/main/stations/";
+const slugify=t=>t.toLowerCase().replace(/&/g,"and").replace(/[^a-z0-9]+/g,"-").replace(/-+/g,"-").replace(/^-|-$/g,"");
+const STPATH={};LINES.forEach(L=>{let n=0;L.zones.forEach(([z,ss])=>ss.forEach(st=>{n++;STPATH[st[0]]=`${REPO}${L.id}/${String(n).padStart(2,"0")}-${slugify(st[1])}`}))});
+J.cur=J.cur||{};J.ride=J.ride||"hld";
 drawLines();
+function rideList(lid){const L=LINES.find(l=>l.id===lid);const out=[];let zi=0;stationsOf(L).forEach(x=>{if(x.zone){zi++;out.zone=x.zone}else out.push({...x,zone:out.zone})});return {L,list:out}}
+function setDone(id,val){const s=J.st[id]=J.st[id]||{};s.done=val;s.date=val?new Date().toLocaleDateString("en-IN",{day:"numeric",month:"short"}):"";
+  const st=findStation(id);if(st&&st.map){const all=allStations().filter(z=>z.map===st.map);if(all.every(z=>J.st[z.id]?.done))done.add(st.map);else done.delete(st.map);save();paint()}
+  saveJ();drawLines()}
+function drawRide(){
+  const lid=J.ride;const {L,list}=rideList(lid);
+  document.querySelectorAll("[data-ride]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.ride===lid));
+  let i=list.findIndex(x=>x.id===J.cur[lid]);if(i<0)i=0;const x=list[i];J.cur[lid]=x.id;
+  const dn=list.filter(z=>J.st[z.id]?.done).length;
+  document.getElementById("ride-count").textContent=`${dn} of ${list.length} stations done`;
+  // strip
+  const GAP=30,PAD=22,W=PAD*2+GAP*(list.length-1),H=58;const sv=document.getElementById("strip");
+  sv.setAttribute("viewBox",`0 0 ${W} ${H}`);sv.setAttribute("width",W);sv.setAttribute("height",H);sv.style.setProperty("--lc",L.color);
+  let h=`<line x1="${PAD}" y1="22" x2="${W-PAD}" y2="22" stroke="${L.color}" stroke-width="5" stroke-linecap="round"/>`;
+  list.forEach((z,j)=>{const cx=PAD+j*GAP;h+=`<g class="sdot${J.st[z.id]?.done?" done":""}${j===i?" cur":""}" data-j="${j}" tabindex="0" role="button" aria-label="Station ${j+1}: ${esc(z.t)}"><title>${j+1}. ${esc(z.t)}</title><circle cx="${cx}" cy="22" r="${j===i?9:7}"/><text x="${cx}" y="48" text-anchor="middle">${String(j+1).padStart(2,"0")}</text></g>`});
+  sv.innerHTML=h;
+  sv.querySelectorAll(".sdot").forEach(g=>{const go=()=>{J.cur[lid]=list[+g.dataset.j].id;saveJ();drawRide()};g.addEventListener("click",go);g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}})});
+  const wrap=document.getElementById("strip-wrap");wrap.scrollLeft=Math.max(0,PAD+i*GAP-wrap.clientWidth/2);
+  // card
+  const s=J.st[x.id]||{};const node=x.map?byId[x.map]:null;const prev=list[i-1],next=list[i+1];
+  const C=document.getElementById("ride-card");C.style.setProperty("--lc",L.color);
+  C.innerHTML=`<div class="eb">${L.name} · ${esc(x.zone)} · Station ${i+1} of ${list.length}</div>
+   <h2>${esc(x.t)}</h2>
+   ${x.wb?`<p class="wbref">Course workbook p. ${x.wb}</p>`:""}
+   ${x.hint?`<p class="hint">${esc(x.hint)}</p>`:""}
+   ${node?`<div><div class="sub">Learn</div><ul>${node.learn.map(l=>`<li>${l}</li>`).join("")}</ul></div><div><div class="sub">Free resources</div><ul>${node.res.map(r=>`<li><a href="${r[1]}" target="_blank" rel="noopener">${r[0]}</a></li>`).join("")}</ul></div>`:""}
+   <label>Key takeaway (one line)<input type="text" id="r-take" data-f="take" value="${esc(s.take)}" placeholder="The one thing to remember"></label>
+   <label>My notes<textarea id="r-note" data-f="note" placeholder="Explain it in your own words, from memory. Trade-offs, a diagram idea, a mistake you made.">${esc(s.note)}</textarea></label>
+   <label>Proof link<input type="url" id="r-proof" data-f="proof" value="${esc(s.proof)}" placeholder="GitHub folder, diagram or write-up"></label>
+   <div class="ride-actions">
+     <label class="chk"><input type="checkbox" id="r-done" ${s.done?"checked":""}> Station done${s.done&&s.date?` · ${s.date}`:""}</label>
+     ${STPATH[x.id]?`<a href="${STPATH[x.id]}" target="_blank" rel="noopener">Notes on GitHub ↗</a>`:""}
+     ${x.map?`<button type="button" id="r-map">Open on map</button>`:""}
+     <button type="button" id="r-unf">Next unfinished</button>
+   </div>
+   <div class="ride-nav">
+     <button type="button" id="r-prev" ${prev?"":"disabled"}><small>← Previous</small>${prev?esc(prev.t):"Start of the line"}</button>
+     <button type="button" class="next" id="r-next" ${next?"":"disabled"}><small>Next →</small>${next?esc(next.t):"End of the line"}</button>
+   </div>`;
+  C.querySelectorAll("[data-f]").forEach(inp=>inp.addEventListener("input",()=>{const t=J.st[x.id]=J.st[x.id]||{};t[inp.dataset.f]=inp.value;saveJ()}));
+  C.querySelectorAll("[data-f]").forEach(inp=>inp.addEventListener("change",()=>drawLines()));
+  C.querySelector("#r-done").addEventListener("change",e=>{setDone(x.id,e.target.checked);drawRide()});
+  const move=d=>{const t=list[i+d];if(t){J.cur[lid]=t.id;saveJ();drawRide();window.scrollTo({top:0})}};
+  C.querySelector("#r-prev").addEventListener("click",()=>move(-1));C.querySelector("#r-next").addEventListener("click",()=>move(1));
+  C.querySelector("#r-unf").addEventListener("click",()=>{const j=list.findIndex((z,k)=>k>i&&!J.st[z.id]?.done);const k=j>=0?j:list.findIndex(z=>!J.st[z.id]?.done);if(k>=0){J.cur[lid]=list[k].id;saveJ();drawRide()}});
+  C.querySelector("#r-map")?.addEventListener("click",()=>{location.hash="map";pick(x.map)});
+}
+document.querySelectorAll("[data-ride]").forEach(b=>b.addEventListener("click",()=>{J.ride=b.dataset.ride;saveJ();drawRide()}));
+document.addEventListener("keydown",e=>{if(document.getElementById("view-ride").hidden)return;if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||""))return;
+  if(e.key==="ArrowRight")document.getElementById("r-next")?.click();if(e.key==="ArrowLeft")document.getElementById("r-prev")?.click()});
+// list view "Open in station view"
+drawRide();
 
 // routing
-const VIEWS=["map","journey","courses","plan"];
-function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):"map";
+const VIEWS=["ride","journey","map","courses","plan"];
+function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):"ride";
+  document.getElementById("verdict").hidden=!["courses","plan"].includes(v);if(v==="ride")drawRide();
   VIEWS.forEach(x=>{document.getElementById("view-"+x).hidden=x!==v});
   document.querySelectorAll("nav.tabs a").forEach(a=>a.toggleAttribute("aria-current",false));
   document.querySelector(`nav.tabs a[data-view="${v}"]`).setAttribute("aria-current","page");}

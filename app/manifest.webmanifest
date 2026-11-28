@@ -2,7 +2,7 @@
   "name": "System Design Atlas",
   "short_name": "System Design",
   "description": "System design syllabus map and HLD + LLD journey with notes per station.",
-  "start_url": "./index.html",
+  "start_url": "./index.html#ride",
   "scope": "./",
   "display": "standalone",
   "background_color": "#eef2f6",
@@ -30,9 +30,20 @@
   ],
   "shortcuts": [
     {
-      "name": "HLD + LLD journey",
-      "short_name": "Journey",
-      "url": "./index.html#journey",
+      "name": "Station by station",
+      "short_name": "Stations",
+      "url": "./index.html#ride",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Syllabus map",
+      "short_name": "Map",
+      "url": "./index.html#map",
       "icons": [
         {
           "src": "icons/icon-192.png",
