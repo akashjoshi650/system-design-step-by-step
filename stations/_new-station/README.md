@@ -1,0 +1,27 @@
+🔵/🟠 **HLD or LLD line** › Zone › Station NN
+
+# NN · Station name
+
+Copy this folder to `stations/hld/` or `stations/lld/` and rename it with the next number, e.g. `38-bloom-filters`. Then add it to that line's README and to the main README, and add it in the app with **Add** at the bottom of the line.
+
+**Status:** ⬜ Not started
+
+## What this station covers
+
+## Key takeaway
+
+## My notes
+
+## Diagram
+
+## Trade-offs and when NOT to use it
+
+## Proof
+- [ ] 
+
+## Free resources
+
+## Questions I still have
+
+---
+⬅ Previous · [🗺 Line map](../) · Next ➡

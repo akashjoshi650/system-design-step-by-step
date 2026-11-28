@@ -1,0 +1,39 @@
+🟠 **LLD line** › SOLID › Station 06 of 23
+
+… ─ [○ 04 O: Open/closed](../04-o-open-closed/) ─ [○ 05 L: Liskov substitution](../05-l-liskov-substitution/) ─ **● 06 I: Interface segregation** ─ [○ 07 D: Dependency inversion](../07-d-dependency-inversion/) ─ [○ 08 Singleton](../08-singleton/) ─ …
+
+# 06 · I: Interface segregation
+
+**Status:** ⬜ Not started  <!-- change to ✅ Done · YYYY-MM-DD, and tick this station in the line map and the main README -->
+
+## What this station covers
+Small, focused interfaces.
+
+## Key takeaway
+_One line you'd say in an interview._
+
+## My notes
+_Explain it in your own words, from memory, after the lesson._
+
+## Diagram
+<!-- Mermaid renders on GitHub. Or drop an image into this folder and link it: ![](diagram.png)
+```mermaid
+flowchart LR
+  Client --> LB[Load balancer] --> S1[Service] & S2[Service]
+```
+-->
+
+## Trade-offs and when NOT to use it
+
+
+## Proof
+- [ ] Code, diagram or write-up (put files in this folder or link a repo):
+
+## Free resources
+- [Refactoring Guru: principles](https://refactoring.guru/refactoring)
+
+## Questions I still have
+
+
+---
+[⬅ 05 L: Liskov substitution](../05-l-liskov-substitution/) · [🗺 LLD line map](../) · [07 D: Dependency inversion ➡](../07-d-dependency-inversion/)
