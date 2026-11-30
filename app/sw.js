@@ -1,7 +1,7 @@
 // Offline cache for the roadmap app. Bump VERSION whenever you change any file.
-const VERSION = 'sd-v2';
+const VERSION = 'sd-v3';
 const PAGES = ['./index.html'];
-const ASSETS = ['./', ...PAGES, './manifest.webmanifest',
+const ASSETS = ['./', ...PAGES, './notes.js', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png'];
 const FONTS = 'fonts-v1';
 

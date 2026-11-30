@@ -10,21 +10,51 @@
 Presentation, business and data tiers.
 
 ## Key takeaway
-_One line you'd say in an interview._
+Multi-tier architecture splits a system into presentation, application (business logic) and data tiers; it fits most use cases and scales out easily, but the logic tier is still one monolith.
 
 ## My notes
-_Explain it in your own words, from memory, after the lesson._
+**Multi-tier architecture**: the system is divided into **logical and physical tiers**, each with a clear responsibility. A tier talks only to the tier next to it. The classic is **three-tier**:
+
+| Tier | What's in it | Examples |
+|---|---|---|
+| **Presentation tier** | What the user sees and interacts with. No business logic | Webpage, mobile app, desktop app |
+| **Application tier** (logic / business tier) | Business logic: processes requests, applies rules | API servers / web services |
+| **Data tier** | Stores and manages data | Database, files |
+
+- Keep the application tier **stateless** so you can put a load balancer in front and add instances.
+- Don't put business logic in the presentation tier (it can't be trusted and is hard to update) or in the data tier.
+
+### Advantages
+- Fits a **large variety of use cases**: most web apps start here.
+- **Easy to scale horizontally**: add more stateless app servers behind a load balancer; scale the DB with replicas.
+- Clear separation of concerns.
+
+### Drawbacks
+- The **logic tier is a monolith**: all business logic in one codebase. As the code and team grow, development slows down (see team scalability, station 03), and you must scale and deploy the whole thing together.
+- → Solution for large systems: split the logic tier into **microservices** (station 17).
+
+Variants: **two-tier** (client talks to DB directly; rarely good), **four-tier** (adds an API gateway / caching layer).
 
 ## Diagram
-<!-- Mermaid renders on GitHub. Or drop an image into this folder and link it: ![](diagram.png)
 ```mermaid
 flowchart LR
-  Client --> LB[Load balancer] --> S1[Service] & S2[Service]
+  subgraph Presentation
+    W[Webpage]
+    M[Mobile app]
+    D[Desktop app]
+  end
+  subgraph Application
+    L[Logic / business tier]
+  end
+  subgraph Data
+    DB[(Database)]
+    F[Files]
+  end
+  W & M & D --> L --> DB & F
 ```
--->
 
 ## Trade-offs and when NOT to use it
-
+- Great default. Move to microservices only when the single logic tier becomes a bottleneck for the team or for scaling.
 
 ## Proof
 - [ ] Code, diagram or write-up (put files in this folder or link a repo):
@@ -32,9 +62,6 @@ flowchart LR
 ## Free resources
 - [microservices.io](https://microservices.io/)
 - [Azure microservices guide](https://learn.microsoft.com/en-us/azure/architecture/microservices/)
-
-## Questions I still have
-
 
 ---
 [⬅ 15 Unstructured data storage](../15-unstructured-data-storage/) · [🗺 HLD line map](../) · [17 Microservices ➡](../17-microservices/)

@@ -10,21 +10,44 @@
 Key-value, document, graph stores and their trade-offs.
 
 ## Key takeaway
-_One line you'd say in an interview._
+NoSQL databases drop the fixed table schema for flexible data models (key/value, document, graph) that are faster for simple reads and easier to scale, at the cost of complex queries and full ACID.
 
 ## My notes
-_Explain it in your own words, from memory, after the lesson._
+**Non-relational (NoSQL) databases**: solve the drawbacks of relational DBs. They don't force a fixed table schema, so they give a **flexible structure**, **faster** simple queries (data that's read together is stored together) and **easier horizontal scaling**. In return they usually support **fewer analytical queries / joins** and weaker or limited ACID.
+
+### Categories
+**1. Key/value store**
+- A big hash table: each **key** maps to a **value** (a number, a string, a list, a binary blob…). The DB doesn't care what's inside the value.
+- ✅ Extremely fast lookups by key. ❌ You can basically only query by key.
+- Use for: caching, sessions, counters, user preferences. Examples: Redis, DynamoDB.
+
+**2. Document store**
+- Stores **collections of documents** (JSON-like). Each document is an object with its own attributes, and documents in one collection can have different fields; more structure inside each record than key/value.
+- ✅ Matches objects in code; flexible; can query fields inside documents. ❌ Joins across documents are weak.
+- Use for: product catalogues, user profiles, content management. Examples: MongoDB, Azure Cosmos DB.
+
+**3. Graph database**
+- Optimised for **navigating and analysing relationships** between records (nodes and edges).
+- ✅ Fast for "friends of friends", recommendations, fraud rings, routes. ❌ Niche; not for general data.
+- Examples: Neo4j, Amazon Neptune.
+
+(Also common: **wide-column** stores like Cassandra for huge write-heavy data, and **search** DBs like Elasticsearch.)
+
+### When to use
+- Flexible / changing schema, very fast reads of simple data (cache, real-time big data), or massive scale that one relational server can't handle.
 
 ## Diagram
-<!-- Mermaid renders on GitHub. Or drop an image into this folder and link it: ![](diagram.png)
 ```mermaid
 flowchart LR
-  Client --> LB[Load balancer] --> S1[Service] & S2[Service]
+  K1[key 123] --> V1[1003]
+  K2[key 057] --> V2["'David Brown'"]
+  K3[key 563] --> V3["[15,44,63..]"]
+  K4[key 114] --> V4[A6 F1 12 …]
 ```
--->
 
 ## Trade-offs and when NOT to use it
-
+- You must design the data model around your queries up front; an unexpected new query can be expensive.
+- Many NoSQL DBs give eventual consistency by default (see CAP, station 14).
 
 ## Proof
 - [ ] Code, diagram or write-up (put files in this folder or link a repo):
@@ -32,9 +55,6 @@ flowchart LR
 ## Free resources
 - [Use The Index, Luke (free)](https://use-the-index-luke.com/)
 - [Azure data store decision guide](https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/data-store-overview)
-
-## Questions I still have
-
 
 ---
 [⬅ 11 Relational databases & ACID](../11-relational-databases-and-acid/) · [🗺 HLD line map](../) · [13 Indexing, replication & sharding ➡](../13-indexing-replication-and-sharding/)

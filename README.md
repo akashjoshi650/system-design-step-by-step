@@ -13,24 +13,26 @@ My HLD + LLD learning journey, ridden like two metro lines, one station at a tim
 
 ## The app
 
-The app opens on **Station by station**: pick a line, see the whole line as a strip of stations, and work through one station at a time (what to learn, free resources, your takeaway, notes, proof, ✅ done, then **Next →**). Each station links to its folder here with **Notes on GitHub ↗**. Other tabs: all stations as a list, a syllabus map with prerequisites, Udemy course picks and a weekly plan.
+The app opens on **Station by station**: pick a line, see the whole line as a strip of stations, and work through one station at a time (what to learn, free resources, the notes, proof, ✅ done, then **Next →**). Each station links to its folder here with **Notes on GitHub ↗**. Other tabs: all stations as a list, a syllabus map with prerequisites, Udemy course picks and a weekly plan.
 
 **Install it** (works offline after the first visit):
 - **Chrome / Edge on a laptop:** open the link, then click the install icon at the right of the address bar (or **⬇ Install app** in the page header).
 - **Android:** Chrome menu ⋮ → **Install app** / **Add to Home screen**.
 - **iPhone:** Safari → Share → **Add to Home Screen**.
 
-Progress typed in the app is saved in that browser only. This repo is the permanent copy: copy your notes into the station's README when you finish it.
+Progress (done ticks, proof links) is saved in that browser only. The notes themselves live in this repo.
 
 Run it locally instead: `app/serve.bat` (or `python app/serve.py`) → http://localhost:8081.
 
 ## How I ride a station
 
-1. Open the station (in the app, or its folder below) and study it: course video + workbook pages.
-2. Close everything. Fill in the station's `README.md` from memory: takeaway, notes, diagram, trade-offs.
+1. Open the station (in the app, or its folder below). The notes are already written in: takeaway, notes, diagram, trade-offs (HLD 01–22 are done from the course workbook).
+2. Watch the course video, read the notes alongside it.
 3. Build or draw something small. Put it in the station folder and link it under **Proof**.
 4. Mark it ✅: in the app, in the station's **Status** line, in the line map and in the table below.
 5. Commit: `git commit -m "station hld/08: message brokers"`, then follow **Next ➡** at the bottom of the station.
+
+**Changing notes:** edit the station's `README.md`, then run `python tools/build_notes.py` to refresh `app/notes.js` (what the app shows), and bump `VERSION` in `app/sw.js`.
 
 **New station** (something a course or video taught that isn't listed): copy [`stations/_new-station`](stations/_new-station/) to the line with the next number, link it from its neighbours and the tables, and add it in the app with **Add** under **All stations**.
 
@@ -128,7 +130,8 @@ Run it locally instead: `app/serve.bat` (or `python app/serve.py`) → http://lo
 
 ```text
 index.html                 sends the GitHub Pages root to the app
-app/                       System Design Atlas PWA (offline, installable)
+app/                       System Design Atlas PWA (offline, installable); app/notes.js is built from the READMEs
+tools/build_notes.py       rebuilds app/notes.js from the station READMEs
 stations/hld/NN-name/      one folder per HLD station: README.md + your diagrams and code
 stations/lld/NN-name/      one folder per LLD station
 stations/_new-station/     template for a station you add yourself

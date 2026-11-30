@@ -177,6 +177,21 @@ td.w{font-family:var(--f-mono);white-space:nowrap;font-variant-numeric:tabular-n
 .ride-nav button{font-family:var(--f-body);font-size:14px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px 14px;cursor:pointer;max-width:48%;text-align:left}
 .ride-nav button.next{text-align:right;margin-left:auto;border-color:var(--lc)}
 .ride-nav button:disabled{opacity:.45;cursor:default}
+.notes{display:grid;gap:10px;font-size:15px;line-height:1.55}
+.notes .take{margin:0;font-weight:600;border-left:4px solid var(--lc,var(--accent));padding:6px 0 6px 12px;background:var(--bg);border-radius:0 6px 6px 0}
+.notes h4{margin:10px 0 0;font-size:16px}
+.notes p{margin:0}
+.notes ul,.notes ol{margin:0;padding-left:20px}
+.notes li{margin:2px 0}
+.notes pre{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;overflow-x:auto;font-family:var(--f-mono);font-size:12.5px;line-height:1.45}
+.notes code{font-family:var(--f-mono);font-size:.88em;background:var(--bg);border-radius:4px;padding:1px 4px}
+.notes .tw{overflow-x:auto}
+.notes table{border-collapse:collapse;font-size:13.5px;min-width:100%}
+.notes th,.notes td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+.notes th{background:var(--bg)}
+.notes .old{border-top:1px dashed var(--line);padding-top:8px;color:var(--muted);white-space:pre-wrap}
+.notes .none{margin:0;color:var(--muted)}
+.st-body .notes{font-size:14px}
 .ride-nav small{display:block;font-family:var(--f-mono);font-size:11px;color:var(--muted)}
 .ghlink{font-family:var(--f-mono);font-size:12px;color:var(--accent);border:1px solid var(--line);border-radius:6px;padding:6px 10px;text-decoration:none}
 .foot{margin-top:28px;font-size:12px;color:var(--muted)}
@@ -185,10 +200,10 @@ td.w{font-family:var(--f-mono);white-space:nowrap;font-variant-numeric:tabular-n
 
 <div class="wrap">
   <header class="top">
-    <div class="applinks"><a href="https://github.com/akashjoshi650/system-design-step-by-step" target="_blank" rel="noopener">Notes repo ↗</a><button type="button" id="installBtn" hidden>⬇ Install app</button><span class="ver">app v2</span></div>
+    <div class="applinks"><a href="https://github.com/akashjoshi650/system-design-step-by-step" target="_blank" rel="noopener">Notes repo ↗</a><button type="button" id="installBtn" hidden>⬇ Install app</button><span class="ver">app v3</span></div>
     <div class="eyebrow">Akash's system design track · checked 28 Nov 2026</div>
     <h1>System Design Atlas</h1>
-    <p class="lede">Two metro lines, HLD and LLD, ridden one station at a time. At each station: learn it, write your takeaway and notes from memory, add proof, tick it done, then move to the next. Everything saves in this browser.</p>
+    <p class="lede">Two metro lines, HLD and LLD, ridden one station at a time. At each station: read the notes, watch the lesson, add proof, tick it done, then move to the next. Progress saves in this browser.</p>
   </header>
 
   <nav class="tabs" aria-label="Views">
@@ -237,7 +252,7 @@ td.w{font-family:var(--f-mono);white-space:nowrap;font-variant-numeric:tabular-n
     <h2>HLD and LLD, station by station</h2>
     <p class="lede">Two lines, ridden in course order. The HLD line follows the nine sections of Pogrebinsky's course, with the matching page of the course workbook PDF on each station, then topics the course skips and interview case studies. The LLD line follows Prateek Narang's course: SOLID, then patterns, then problems. Open a station, write what you learned in your own words, and mark it done. Add your own stations whenever a course or video teaches something new.</p>
     <div class="jtools">
-      <button type="button" id="j-copy">Copy all my notes (Markdown)</button>
+      <button type="button" id="j-copy">Copy all notes (Markdown)</button>
       <span id="j-msg" class="jmsg" aria-live="polite"></span>
     </div>
     <div class="lines" id="lines"></div>
@@ -283,6 +298,7 @@ td.w{font-family:var(--f-mono);white-space:nowrap;font-variant-numeric:tabular-n
   <p class="foot">Course data from udemy.com (India pricing), read 28 Nov 2026. Saved progress lives only in this browser (key sd-done).</p>
 </div>
 
+<script src="./notes.js"></script>
 <script>
 const PHASES=["Foundations","Building blocks","Distributed systems","Async & data","Reliability & ops","Low-level design","HLD case studies","ML & LLM systems","Interview"];
 const C={pog:"Pogrebinsky (top pick)",fk:"Frank Kane",ck:"CodeKarle (Sandeep Kaul)",pn:"Prateek Narang LLD",pc:"Pogrebinsky Case Studies",ed:"Ed Donner Core Track"};
@@ -455,6 +471,11 @@ if(J.st["h-repl"]){if(!J.st["h-shard"])J.st["h-shard"]=J.st["h-repl"];delete J.s
 const saveJ=()=>{try{localStorage.setItem("sd-journey",JSON.stringify(J))}catch(e){}};
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let openSt=null;
+const NT=typeof NOTES!=="undefined"?NOTES:{};
+function notesHTML(id){const n=NT[id],s=J.st[id]||{};
+  const old=(s.take||s.note)?`<div class="old"><strong>Your earlier notes:</strong>\n${esc([s.take,s.note].filter(Boolean).join("\n"))}</div>`:"";
+  if(!n)return `<div class="notes"><p class="none">Notes get added here when you reach this station.</p>${old}</div>`;
+  return `<div class="notes">${n.take?`<p class="take">${esc(n.take)}</p>`:""}${n.html}${n.trade?`<h4>Trade-offs</h4>${n.trade}`:""}${old}</div>`}
 function stationsOf(L){const out=[];L.zones.forEach(([z,s])=>{out.push({zone:z});s.forEach(([id,t,map,hint,wb])=>out.push({id,t,map,hint,wb}))});
   if(J.mine[L.id].length){out.push({zone:"My stations"});J.mine[L.id].forEach(m=>out.push({id:m.id,t:m.t,mine:1,hint:"Your own station."}))}return out}
 function drawLines(){
@@ -468,14 +489,13 @@ function drawLines(){
     </div>`}).join("");
   bindLines();
 }
-function station(x,L){const s=J.st[x.id]||{};const has=s.note||s.take;
+function station(x,L){const s=J.st[x.id]||{};const has=NT[x.id]||s.note||s.take;
   return `<li><details class="st${s.done?" done":""}${x.mine?" mine":""}" data-id="${x.id}" ${openSt===x.id?"open":""}>
    <summary>${esc(x.t)}${has?'<span class="dot" title="Has notes"></span>':""}<span class="meta">${s.done&&s.date?s.date:(x.wb?"p. "+x.wb:"")}</span></summary>
    <div class="st-body">
     ${x.wb?`<p class="wbref">Course workbook p. ${x.wb}</p>`:""}
     ${x.hint?`<p class="hint">${esc(x.hint)}</p>`:""}
-    <label>Key takeaway (one line)<input type="text" id="tk-${x.id}" data-f="take" value="${esc(s.take)}" placeholder="The one thing to remember"></label>
-    <label>My notes<textarea id="nt-${x.id}" data-f="note" placeholder="Explain it in your own words, trade-offs, a diagram idea, a mistake you made">${esc(s.note)}</textarea></label>
+    ${notesHTML(x.id)}
     <label>Proof link<input type="url" id="pf-${x.id}" data-f="proof" value="${esc(s.proof)}" placeholder="GitHub repo, diagram or write-up"></label>
     <div class="st-actions">
       <label class="chk"><input type="checkbox" id="dn-${x.id}" data-f="done" ${s.done?"checked":""}> Done</label>
@@ -494,7 +514,7 @@ function bindLines(){
       if(inp.type==="checkbox"){s.done=inp.checked;s.date=inp.checked?new Date().toLocaleDateString("en-IN",{day:"numeric",month:"short"}):"";
         const st=findStation(id);if(st&&st.map){/* finishing every station on a map topic ticks that topic */const all=allStations().filter(z=>z.map===st.map);if(all.every(z=>J.st[z.id]?.done))done.add(st.map);else done.delete(st.map);save();paint()}
         saveJ();drawLines()}
-      else{s[inp.dataset.f]=inp.value;saveJ();const sum=inp.closest(".st").querySelector("summary");if(!sum.querySelector(".dot")&&(s.note||s.take))sum.insertBefore(Object.assign(document.createElement("span"),{className:"dot",title:"Has notes"}),sum.querySelector(".meta"))}
+      else{s[inp.dataset.f]=inp.value;saveJ()}
     })});
   root.querySelectorAll("[data-map]").forEach(b=>b.addEventListener("click",()=>{location.hash="map";pick(b.dataset.map);document.getElementById("graph").querySelector(`[data-id="${b.dataset.map}"]`)?.scrollIntoView({block:"nearest",inline:"center"})}));
   root.querySelectorAll("[data-del]").forEach(b=>b.addEventListener("click",()=>{const L=b.dataset.line;J.mine[L]=J.mine[L].filter(m=>m.id!==b.dataset.del);delete J.st[b.dataset.del];saveJ();drawLines()}));
@@ -505,7 +525,8 @@ const allStations=()=>LINES.flatMap(L=>stationsOf(L).filter(x=>x.id));
 const findStation=id=>allStations().find(x=>x.id===id);
 document.getElementById("j-copy").addEventListener("click",()=>{
   const md=LINES.map(L=>`# ${L.name}\n`+stationsOf(L).map(x=>{if(x.zone)return `\n## ${x.zone}`;const s=J.st[x.id]||{};
-    return `- [${s.done?"x":" "}] **${x.t}**${x.wb?` (WB p. ${x.wb})`:""}${s.take?` — ${s.take}`:""}${s.note?`\n  ${s.note.replace(/\n/g,"\n  ")}`:""}${s.proof?`\n  Proof: ${s.proof}`:""}`}).join("\n")).join("\n\n");
+    const tk=NT[x.id]?.take||s.take;
+    return `- [${s.done?"x":" "}] **${x.t}**${x.wb?` (WB p. ${x.wb})`:""}${tk?` — ${tk}`:""}${STPATH[x.id]&&NT[x.id]?`\n  Notes: ${STPATH[x.id]}`:""}${s.proof?`\n  Proof: ${s.proof}`:""}`}).join("\n")).join("\n\n");
   const msg=document.getElementById("j-msg"),fb=document.getElementById("j-fallback");
   const showFallback=()=>{fb.value=md;fb.hidden=false;fb.select();msg.textContent="Copy blocked here, so the notes are in the box below. Select all and copy."};
   try{navigator.clipboard.writeText(md).then(()=>{msg.textContent="Copied. Paste into Notion, Obsidian or a GitHub README.";fb.hidden=true},showFallback)}catch(e){showFallback()}
@@ -542,8 +563,7 @@ function drawRide(){
    ${x.wb?`<p class="wbref">Course workbook p. ${x.wb}</p>`:""}
    ${x.hint?`<p class="hint">${esc(x.hint)}</p>`:""}
    ${node?`<div><div class="sub">Learn</div><ul>${node.learn.map(l=>`<li>${l}</li>`).join("")}</ul></div><div><div class="sub">Free resources</div><ul>${node.res.map(r=>`<li><a href="${r[1]}" target="_blank" rel="noopener">${r[0]}</a></li>`).join("")}</ul></div>`:""}
-   <label>Key takeaway (one line)<input type="text" id="r-take" data-f="take" value="${esc(s.take)}" placeholder="The one thing to remember"></label>
-   <label>My notes<textarea id="r-note" data-f="note" placeholder="Explain it in your own words, from memory. Trade-offs, a diagram idea, a mistake you made.">${esc(s.note)}</textarea></label>
+   <div><div class="sub">Notes</div>${notesHTML(x.id)}</div>
    <label>Proof link<input type="url" id="r-proof" data-f="proof" value="${esc(s.proof)}" placeholder="GitHub folder, diagram or write-up"></label>
    <div class="ride-actions">
      <label class="chk"><input type="checkbox" id="r-done" ${s.done?"checked":""}> Station done${s.done&&s.date?` · ${s.date}`:""}</label>
