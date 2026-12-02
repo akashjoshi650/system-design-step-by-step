@@ -54,6 +54,7 @@ Real products: Azure API Management, AWS API Gateway, Kong, NGINX, Spring Cloud 
 
 ## Diagram
 ```mermaid
+%%{init: {"flowchart": {"padding": 28}}}%%
 flowchart LR
   W[Web: REST/JSON] --> G[API gateway]
   M[Mobile: REST/JSON] --> G

@@ -55,6 +55,7 @@ Keep only the stream path, with Kafka retaining 30 days of events. When the coun
 
 ## Diagram
 ```mermaid
+%%{init: {"flowchart": {"padding": 28}}}%%
 flowchart LR
   D((Data)) --> BL[Batch layer: DFS → batch views]
   D --> SL[Speed layer: broker → real-time views]

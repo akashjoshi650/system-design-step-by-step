@@ -74,6 +74,7 @@ A home page calls 5 services in parallel; each is slow (above its p99) 1% of the
 
 ## Diagram
 ```mermaid
+%%{init: {"flowchart": {"padding": 28}}}%%
 flowchart LR
   C[Client] -- request --> Q[(Queue / waiting)] --> P[Processing] -- response --> C
 ```

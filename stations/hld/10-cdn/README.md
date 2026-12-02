@@ -51,6 +51,7 @@ A CDN is a global network of servers in strategic places that keeps content clos
 
 ## Diagram
 ```mermaid
+%%{init: {"flowchart": {"padding": 28}}}%%
 flowchart LR
   U[End user] -- request --> CDN[CDN edge]
   CDN -- miss: pull asset --> O[Origin server]

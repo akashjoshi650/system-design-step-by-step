@@ -67,6 +67,7 @@ Event names are past tense facts (`UserSignedUp`, not `CreateUser`) because they
 
 ## Diagram
 ```mermaid
+%%{init: {"flowchart": {"padding": 28}}}%%
 flowchart LR
   U[User] -- update --> A[Service A]
   A --> WDB[(Write-optimised DB)]

@@ -49,6 +49,7 @@ An Azure PostgreSQL server at 8 vCPU hits 90% CPU every evening. Moving to 32 vC
 
 ## Diagram
 ```mermaid
+%%{init: {"flowchart": {"padding": 28}}}%%
 flowchart LR
   subgraph Vertical
     S1[Small server] --> S2[Bigger server]

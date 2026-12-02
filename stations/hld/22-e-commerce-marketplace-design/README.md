@@ -73,6 +73,7 @@ The buyer waits only for: save order + reserve stock ≈ 300 ms. Payment, courie
 
 ## Diagram
 ```mermaid
+%%{init: {"flowchart": {"padding": 28}}}%%
 flowchart LR
   B[Buyer] --> CDN[CDN] & G[API gateway]
   M[Merchant] --> PMS[Product mgmt system] --> SQL[(SQL)]

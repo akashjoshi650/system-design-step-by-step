@@ -57,6 +57,7 @@ Even with no partition there's a trade: waiting for more replicas costs latency 
 
 ## Diagram
 ```mermaid
+%%{init: {"flowchart": {"padding": 28}}}%%
 flowchart LR
   A[Service A] -- write counter=8 --> R1[(Replica 1: 8)] & R2[(Replica 2: 8)]
   R2 -. partition ✂ .- R3[(Replica 3: 6)]

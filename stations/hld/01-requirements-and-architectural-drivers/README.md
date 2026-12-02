@@ -78,6 +78,7 @@ The features are identical; the constraints pick the design.
 
 ## Diagram
 ```mermaid
+%%{init: {"flowchart": {"padding": 28}}}%%
 flowchart LR
   A[User actions] --> S[System]
   E[Events] --> S

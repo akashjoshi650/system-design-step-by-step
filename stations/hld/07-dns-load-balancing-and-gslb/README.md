@@ -60,6 +60,7 @@ Use round robin when requests are similar, least connections when they vary a lo
 
 ## Diagram
 ```mermaid
+%%{init: {"flowchart": {"padding": 28}}}%%
 flowchart LR
   DE[Client in Germany] -- DNS lookup --> G[GSLB]
   CA[Client in Canada] -- DNS lookup --> G

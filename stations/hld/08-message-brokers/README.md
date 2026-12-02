@@ -49,6 +49,7 @@ Fix: before charging, check a `processed_orders` table for the order id; if it's
 
 ## Diagram
 ```mermaid
+%%{init: {"flowchart": {"padding": 28}}}%%
 flowchart LR
   S[Sender app] -- publish --> B[[Message broker queue]]
   B -- deliver when ready --> R1[Receiver A]

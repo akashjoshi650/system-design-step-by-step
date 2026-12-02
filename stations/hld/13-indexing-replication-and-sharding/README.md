@@ -57,6 +57,7 @@ Another trap: a **hot shard**. If you shard a social app by user, one celebrity'
 
 ## Diagram
 ```mermaid
+%%{init: {"flowchart": {"padding": 28}}}%%
 flowchart LR
   C[Client apps] --> LB[LB] --> S1[Server 1] & S2[Server 2] & S3[Server 3]
   S1 --> D1[(Shard 1: Data 1)]

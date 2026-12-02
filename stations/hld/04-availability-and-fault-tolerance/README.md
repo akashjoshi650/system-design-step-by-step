@@ -74,6 +74,7 @@ Health check every 5 s, remove after 3 failed checks → a crashed instance stop
 
 ## Diagram
 ```mermaid
+%%{init: {"flowchart": {"padding": 28}}}%%
 flowchart LR
   U[Users] --> LB[Load balancer]
   LB --> I1[Instance 1 ✗] & I2[Instance 2] & I3[Instance 3]

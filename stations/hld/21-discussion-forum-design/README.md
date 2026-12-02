@@ -70,6 +70,7 @@ During a network problem it's fine if a vote count shows 1,203 instead of 1,205 
 
 ## Diagram
 ```mermaid
+%%{init: {"flowchart": {"padding": 28}}}%%
 flowchart LR
   U[User] --> CDN[CDN]
   U --> G[API gateway + cache]

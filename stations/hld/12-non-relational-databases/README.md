@@ -66,6 +66,7 @@ Partition by `chat_id`, sort by `sent_at`. "Last 50 messages of this chat" reads
 
 ## Diagram
 ```mermaid
+%%{init: {"flowchart": {"padding": 28}}}%%
 flowchart LR
   K1[key 123] --> V1[1003]
   K2[key 057] --> V2["'David Brown'"]

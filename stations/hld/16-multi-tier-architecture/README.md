@@ -59,6 +59,7 @@ An old desktop app connected straight to the database, so the DB password lived 
 
 ## Diagram
 ```mermaid
+%%{init: {"flowchart": {"padding": 28}}}%%
 flowchart LR
   subgraph Presentation
     W[Webpage]

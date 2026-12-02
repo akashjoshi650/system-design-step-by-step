@@ -53,6 +53,7 @@ Prime Video's team wrote in 2023 that moving one of their monitoring tools from 
 
 ## Diagram
 ```mermaid
+%%{init: {"flowchart": {"padding": 28}}}%%
 flowchart LR
   U[User] --> G[API gateway]
   G --> IMG[Image service] --> DB1[(DB)]

@@ -71,6 +71,7 @@ A lifecycle rule ("move to cool after 30 days, archive after 1 year") does it au
 
 ## Diagram
 ```mermaid
+%%{init: {"flowchart": {"padding": 28}}}%%
 flowchart LR
   App[Service] -- PUT/GET over HTTP --> B[(Bucket / container)]
   B --> O1["object: key + content + metadata + ACL"]
