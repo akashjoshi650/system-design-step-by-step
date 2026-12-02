@@ -32,7 +32,7 @@ Run it locally instead: `app/serve.bat` (or `python app/serve.py`) → http://lo
 4. Mark it ✅: in the app, in the station's **Status** line, in the line map and in the table below.
 5. Commit: `git commit -m "station hld/08: message brokers"`, then follow **Next ➡** at the bottom of the station.
 
-**Changing notes:** edit the station's `README.md` (pictures: edit `tools/draw_pictures.py` and run it, or drop your own image in the folder and link it under **Picture**), then run `python tools/build_notes.py` to refresh `app/notes.js` (what the app shows), and bump `VERSION` in `app/sw.js`.
+**Changing notes:** edit the station's `README.md` (pictures: edit `tools/draw_pictures.py` and run it, or drop your own image in the folder and link it under **Picture**), diagrams: after changing a ```mermaid block run `python tools/render_diagrams.py` (needs `npm i -g @mermaid-js/mermaid-cli`), then run `python tools/build_notes.py` to refresh `app/notes.js` (what the app shows), and bump `VERSION` in `app/sw.js`.
 
 **New station** (something a course or video taught that isn't listed): copy [`stations/_new-station`](stations/_new-station/) to the line with the next number, link it from its neighbours and the tables, and add it in the app with **Add** under **All stations**.
 
