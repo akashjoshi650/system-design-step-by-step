@@ -12,6 +12,9 @@ Presentation, business and data tiers.
 ## Key takeaway
 Multi-tier architecture splits a system into presentation, application (business logic) and data tiers; it fits most use cases and scales out easily, but the logic tier is still one monolith.
 
+## Picture
+![Three tiers, one request](picture.svg)
+
 ## My notes
 **Multi-tier architecture**: the system is divided into **logical and physical tiers**, each with a clear responsibility. A tier talks only to the tier next to it. The classic is **three-tier**:
 
@@ -34,6 +37,25 @@ Multi-tier architecture splits a system into presentation, application (business
 - → Solution for large systems: split the logic tier into **microservices** (station 17).
 
 Variants: **two-tier** (client talks to DB directly; rarely good), **four-tier** (adds an API gateway / caching layer).
+
+## Examples
+### 1 · Result day on the college portal
+5 lakh students check results in the first hour: 500,000 / 3,600 ≈ **140 requests/s** on average, maybe **10×** at 10:00 sharp ≈ 1,400/s.
+- **Presentation:** static pages and JS from a CDN.
+- **Application:** run 6 logic servers behind a load balancer instead of 1; they're stateless, so adding them is easy.
+- **Data:** results don't change that day, so put them in a Redis cache; the database sees a small fraction of the reads.
+
+Each tier scales on its own.
+
+### 2 · What logic goes where
+- Presentation: "roll number must be 10 digits" (instant feedback, but never trusted).
+- Application: "only the student or the admin may see these marks", "CGPA = Σ(grade × credits) / Σ credits".
+- Data: stores marks, enforces "marks between 0 and 100".
+
+Rules in the UI only can be skipped by calling the API directly.
+
+### 3 · Why not two tiers?
+An old desktop app connected straight to the database, so the DB password lived on every lab computer. Anyone who copied it could change marks. A middle tier keeps the database private and puts the rules in one place.
 
 ## Diagram
 ```mermaid

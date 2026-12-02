@@ -12,6 +12,9 @@ Vertical, horizontal and team (organisational) scalability.
 ## Key takeaway
 Scalability is handling more work easily and cheaply by adding resources: scale up (bigger machine), scale out (more machines), or scale the team.
 
+## Picture
+![Three ways to scale](picture.svg)
+
 ## My notes
 **Scalability**: the system's ability to handle a growing amount of work **easily and cost-effectively by adding resources**. Load can grow in users, requests, data size or complexity, and it changes by hour, season and events (e.g. a festival sale).
 
@@ -30,6 +33,19 @@ Three directions (think of them as three axes):
 ### Rules of thumb
 - Make services **stateless** (keep sessions in a shared cache/DB) so any instance can serve any request; then horizontal scaling is "add a box".
 - Scale **the bottleneck**, not everything.
+
+## Examples
+### 1 · Scale up a database
+An Azure PostgreSQL server at 8 vCPU hits 90% CPU every evening. Moving to 32 vCPU takes a short restart and no code change, and costs roughly 4x per hour. Good quick fix; but there is still one machine, and there is a biggest size.
+
+### 2 · Scale out for a sale
+- One app server handles **1,500 req/s** before its knee.
+- Sale peak: **10,000 req/s** → 10,000 / 1,500 = 6.7 → **7 servers**.
+- Add ~30% headroom for a server failing or a sudden spike → 7 × 1.3 ≈ 9.1 → run **10**.
+- Before this works, the servers must be **stateless**: move login sessions and carts from server memory to Redis, so any server can take any request.
+
+### 3 · Scale the team
+30 developers in one repo, one deploy a week, every release blocked by someone else's bug. Split by business area (search, cart, payments), give each team its own code and pipeline, and agree on the APIs between them. Now each team ships daily.
 
 ## Diagram
 ```mermaid

@@ -12,6 +12,9 @@ Big data processing strategies and the Lambda architecture.
 ## Key takeaway
 Batch processing gives complete, accurate results late; real-time stream processing gives fast but partial results; the Lambda architecture runs both and merges them in a serving layer.
 
+## Picture
+![Lambda: a slow exact path + a fast rough path](picture.svg)
+
 ## My notes
 **Big data**: data too large, too fast or too varied to process on one machine in a normal way (volume, velocity, variety).
 
@@ -34,6 +37,21 @@ Gets the best of both by running two paths over the same input, with three layer
 3. **Serving layer**: answers queries by **merging** historic data (batch views) + recent data (real-time views) → result.
 
 ❌ Downside: the same logic is written and maintained twice (batch + stream). The **Kappa architecture** answers this by using only a stream path and replaying the log when you need to reprocess.
+
+## Examples
+### 1 · The sale dashboard number
+- Batch view (Spark job at midnight, all orders, minus cancellations and returns): **48,210** units of Phone X.
+- Speed view (Flink, counting live since midnight): **6,905**.
+- Serving layer answers **55,115**. At the next midnight the batch job recomputes the day exactly and the speed counts for that day are thrown away.
+
+### 2 · Pure batch is fine sometimes
+Monthly payroll, nightly bank statements, a weekly "top sellers" email. Nobody needs these in seconds, and batch makes them exact and cheap.
+
+### 3 · Pure real-time is needed sometimes
+Surge pricing in a ride app, fraud checks on a card swipe, live match scores. A result 6 hours late is worthless here, even if it's exact.
+
+### 4 · Kappa instead of Lambda
+Keep only the stream path, with Kafka retaining 30 days of events. When the counting logic changes, start a new stream job that **replays** the log from the beginning, then switch the dashboard to it. One codebase instead of two.
 
 ## Diagram
 ```mermaid

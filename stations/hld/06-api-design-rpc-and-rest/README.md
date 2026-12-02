@@ -12,6 +12,9 @@ API design principles, RPC vs REST, resources, methods and status codes.
 ## Key takeaway
 An API is a contract between the people who build a system and the clients who use it: hide the internals, keep it easy, idempotent, paginated and versioned; use RPC for action-style calls and REST for resource-style CRUD.
 
+## Picture
+![Same bank app, two API styles](picture.svg)
+
 ## My notes
 ### API design basics (p. 12)
 An **API is a contract** between the engineers who implement the system and the client applications that use it. Once published it is hard to change.
@@ -67,6 +70,35 @@ Sometimes you add custom actions (e.g. `POST /orders/7/cancel`).
 2. Map entities to **URIs** (nest sub-resources: `/posts/{id}/comments`).
 3. Define each resource's **representation** (JSON/XML fields).
 4. Assign **HTTP methods** to the operations on each resource.
+
+## Examples
+### 1 · REST API for a library app
+| Action | Request | Success |
+|---|---|---|
+| List books by an author, page 2 | `GET /v1/books?author=Premchand&page=2&limit=20` | 200 |
+| Read one book | `GET /v1/books/123` | 200 / 404 |
+| Borrow it | `POST /v1/books/123/loans` | 201 Created |
+| Return it | `DELETE /v1/loans/77` | 204 |
+| Borrow a book already out | `POST /v1/books/123/loans` | 409 Conflict |
+
+Nouns in the URL, the HTTP method is the verb, status codes tell what happened.
+
+### 2 · Making a payment retry safe (idempotency)
+The app sends `POST /v1/payments` with header `Idempotency-Key: 5f1c…`. The network times out, so the app retries with the **same key**. The server sees it already handled that key and returns the first result. The user is charged once, not twice.
+
+`GET`, `PUT` and `DELETE` are idempotent by design; `POST` needs a key like this.
+
+### 3 · The same thing as RPC (gRPC)
+```
+service Wallet {
+  rpc Debit (DebitRequest) returns (DebitReply);
+}
+message DebitRequest { string account_id = 1; int64 amount_paise = 2; string idempotency_key = 3; }
+```
+The client calls `wallet.Debit(...)` like a local function; the generated stubs handle the network.
+
+### 4 · Versioning
+Renaming `amount` to `amount_paise` would break old apps, so it goes into `/v2/`, and `/v1/` keeps working until old app versions are gone.
 
 ## Diagram
 ```mermaid

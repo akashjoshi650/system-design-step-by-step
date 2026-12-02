@@ -12,6 +12,9 @@ Availability = MTBF / (MTBF + MTTR), redundancy, failure detection, recovery.
 ## Key takeaway
 Availability = uptime / (uptime + downtime) = MTBF / (MTBF + MTTR); you raise it with redundancy, fast failure detection and fast recovery.
 
+## Picture
+![What the nines allow](picture.svg)
+
 ## My notes
 ### Availability (p. 8)
 **Availability**: the fraction of time (or the probability) that the service works and users can reach it.
@@ -52,6 +55,22 @@ Three tactics:
    - **Stop sending traffic** to the faulty instance.
    - **Restart the host** (often fixes leaks or hung processes).
    - **Roll back** to the last good version if a deploy caused it.
+
+## Examples
+### 1 · Faster repair beats rarer failure
+A service fails about once a month: MTBF = 720 h.
+- MTTR = 1 h → 720 / 721 = **99.86%**
+- Automatic failover cuts MTTR to 6 min (0.1 h) → 720 / 720.1 = **99.986%**
+
+Same number of failures, one more nine, just by recovering faster.
+
+### 2 · Components in series vs in parallel
+**In series** (a request needs all of them): load balancer 99.99% × app 99.9% × DB 99.9% = **99.79%** ≈ 18 hours down a year. The chain is weaker than its weakest link.
+
+**In parallel** (any one copy is enough): two app instances, each 99%: 1 − (0.01 × 0.01) = **99.99%**. Redundancy multiplies the *failure* chances, which makes them tiny.
+
+### 3 · How fast a dead instance leaves the pool
+Health check every 5 s, remove after 3 failed checks → a crashed instance stops getting traffic within about **15 s**. The other instances must have spare capacity to absorb its share (that's why we run N+1).
 
 ## Diagram
 ```mermaid

@@ -12,6 +12,9 @@ Benefits, costs and boundaries of microservices.
 ## Key takeaway
 Microservices split the business logic into loosely coupled, independently deployed services, each with one responsibility and its own database, so teams and parts of the system can scale on their own.
 
+## Picture
+![Monolith vs microservices](picture.svg)
+
 ## My notes
 **Microservices architecture**: the business logic is organised as a **collection of loosely coupled, independently deployed services**. Each service is small, owned by one team, and talks to others over APIs or messages. Clients usually enter through an **API gateway** (station 09).
 
@@ -32,6 +35,21 @@ Example (dating app in the workbook): API gateway → Image service, User Profil
 - Distributed data: no simple cross-service transactions or joins (needs sagas, events).
 - Bad boundaries create a "distributed monolith": services that must change and deploy together.
 - Small teams and new products are usually better with a (modular) monolith first.
+
+## Examples
+### 1 · Scaling just the busy part
+Saturday 10 pm: swipes jump 8×. In the microservice version only **Matching** autoscales from 2 to 16 instances; Billing stays at 2. In the monolith you'd copy the whole app 8× just to get more matching.
+
+### 2 · When a dependency fails
+Matching calls Profiles for photos and age. Profiles is down.
+- Naive: Matching waits, times out, and fails too (cascading failure).
+- Better: a **timeout + circuit breaker**: after 5 failures Matching stops calling for 30 s and uses a cached copy of the profile. Users still swipe, maybe with slightly old data.
+
+### 3 · No shared database means no JOIN
+Billing wants the user's name on invoices but can't query the Profiles database. Options: call `GET /profiles/42`, or keep its own copy updated by `ProfileUpdated` events. More work than a JOIN; that's the price of independent services.
+
+### 4 · Not always worth it
+Prime Video's team wrote in 2023 that moving one of their monitoring tools from many small services into a single process cut its cost by about 90%. Split when the benefits (team independence, separate scaling) are real, not by default.
 
 ## Diagram
 ```mermaid

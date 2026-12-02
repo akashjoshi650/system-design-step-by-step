@@ -12,6 +12,9 @@ Feature requirements, use cases and sequence diagrams, quality attributes, syste
 ## Key takeaway
 Requirements are the formal description of what we build; the three architectural drivers are features, quality attributes and constraints, and the non-functional ones decide the architecture.
 
+## Picture
+![Three architectural drivers](picture.svg)
+
 ## My notes
 **Requirements** = a formal description of *what* we need to build. In system design they are called **architectural drivers**, and there are three kinds:
 
@@ -48,6 +51,30 @@ Requirements are the formal description of what we build; the three architectura
   - **Regulatory / legal**: **global** rules (e.g. privacy laws) or rules **specific to a region** (e.g. data residency in one country).
 - Don't accept a constraint without questioning it: check whether it is real or just someone's assumption.
 - Use a **loosely coupled architecture** so that if a constraint changes later (new DB, new cloud), only one part has to change.
+
+## Examples
+### 1 · Sort a messy wish list into drivers
+A client says: *"Users order food, it must be fast, never go down at dinner, we have 4 months and 6 devs, and it must run on Azure."*
+
+| Sentence | Driver |
+|---|---|
+| Users search, order, pay, track the rider | Feature (functional) |
+| "Fast", "never down at dinner" | Quality attributes |
+| 4 months, 6 devs, Azure | Constraints |
+
+### 2 · Turn a vague quality into a number you can test
+- Vague: "search must be fast".
+- Testable: "p95 search response < 300 ms at 5,000 searches per second, measured at the API".
+- Vague: "always available". Testable: "99.95% of minutes in a month the order API answers, from 7 pm to 11 pm".
+
+If you can't write a load test for it, it isn't a requirement yet.
+
+### 3 · A constraint changes the architecture
+Same app, two teams:
+- **6 devs, 4 months:** one well-structured service (modular monolith) on a managed database. Microservices would eat the whole timeline in plumbing.
+- **80 devs, 2 years:** split by capability (search, orders, payments, delivery) so teams ship on their own.
+
+The features are identical; the constraints pick the design.
 
 ## Diagram
 ```mermaid

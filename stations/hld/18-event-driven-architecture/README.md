@@ -12,6 +12,9 @@ Events, event sourcing and CQRS.
 ## Key takeaway
 In event-driven architecture services publish immutable events to a broker instead of calling each other; this removes direct dependencies and enables event sourcing (state = replay of events) and CQRS (separate write and read models).
 
+## Picture
+![Event sourcing + CQRS](picture.svg)
+
 ## My notes
 **Event**: an **immutable statement of a fact or a change** ("Deposit $1000 happened", "user clicked", "order placed"). Compare with a **command/message** that asks someone to do something.
 
@@ -45,6 +48,22 @@ Event 1005 Withdraw $250
 **CQRS + materialized view** (p. 32): to join data owned by two services (A with Database1, B with Database2) without calling both on every request, Service C listens to both services' events and keeps a **read-only materialized view** with the joined data. Users ask Service C for the joined data.
 
 ❌ Costs: **eventual consistency** (the read side lags a little), more moving parts, harder debugging, events must be versioned.
+
+## Examples
+### 1 · Wallet balance from events
+Events: `Deposited 1000` → `Paid Swiggy 350` → `Refund 50` → `Paid metro 40`. Replay = **₹660**.
+- A customer disputes a charge: the full history is already there, nothing was overwritten.
+- After a million events, replay gets slow → save a **snapshot** every 100 events (balance at event 900 = ₹X) and replay only what came after.
+
+### 2 · CQRS for "My orders"
+- **Write side:** orders, order_items, payments in normalised SQL tables (good for correctness).
+- **Read side:** one ready-made document per user, `{user: 42, orders: [...latest 50 with images and status...]}`, in a document store or search index.
+- An `OrderShipped` event updates the read document. The "My orders" page is one fast lookup instead of a 5-table join; it may lag by a second.
+
+### 3 · Onboarding with events
+Sign-up publishes `UserSignedUp {id: 42, email, referredBy: 7}`. Independently: Email sends a welcome mail, Wallet creates an empty wallet, Analytics counts sign-ups. Months later a **Referral service** subscribes and credits user 7. The sign-up code never changed.
+
+Event names are past tense facts (`UserSignedUp`, not `CreateUser`) because they can't be undone, only followed by new events.
 
 ## Diagram
 ```mermaid
