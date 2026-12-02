@@ -12,6 +12,9 @@ Event-stream processing with tumbling and session window strategies.
 ## Key takeaway
 An infinite event stream must be cut into windows: tumbling (fixed, back-to-back), hopping (fixed, overlapping), sliding (new window per event) and session (per user, closes after inactivity); late events are handled by discarding, a grace period or watermarks.
 
+## Picture
+![Four ways to cut a stream into windows](picture.svg)
+
 ## My notes
 Events from users, devices, clicks or payments arrive **forever** (an unbounded stream). To compute anything (counts, averages, alerts) we must group them into **windows**.
 
@@ -45,6 +48,25 @@ Networks delay events, so an event can arrive **after its window has closed**. O
 1. **Discard** late events: simplest, loses some data.
 2. **Grace period**: keep the old window open a bit longer after it ends to accept late events.
 3. **Watermarking**: track the max event time seen; the **watermark = max event time − allowed delay** (e.g. 1:01 − 10 s = 0:51). A window is only closed when the watermark passes its end (e.g. the window ending at 1:00 stays open until the watermark is past 1:00), so events up to 10 s late still land in the right window.
+
+## Examples
+### 1 · Tumbling: UPI transactions per minute
+Count transactions per bank in back-to-back 1-minute windows (10:00–10:01, 10:01–10:02…). Each transaction lands in exactly one window, so the dashboard numbers add up to the day's total.
+
+### 2 · Hopping: "orders in the last 5 minutes", updated every minute
+A food app checks demand per area to turn on surge fees. Window size 5 min, hop 1 min: each order is counted in 5 overlapping windows, giving a smooth, frequently updated number.
+
+### 3 · Sliding: card fraud rule
+"Alert if one card has more than 3 transactions within **any** 60 seconds." A new window is evaluated on every transaction, so 4 swipes at 10:00:10, :25, :40 and :55 trigger an alert even though they'd be split by a fixed 10:00:30 boundary.
+
+### 4 · Session: watch sessions
+A session window per user closes after 30 minutes with no activity. Videos at 21:00, 21:20, 21:45, then nothing until 23:00 → one session of 45 minutes, then a new one.
+
+### 5 · A late event
+A phone in the metro records a click at 10:00:05 but sends it at 10:02:10, after the 10:00–10:01 window closed.
+- **Discard:** simple, slightly wrong counts.
+- **Grace period of 3 min:** the window is updated, and results are emitted again.
+- **Watermark** ("we've seen all events up to 10:00:55") tells the system when it's safe to close a window.
 
 ## Diagram
 ```mermaid

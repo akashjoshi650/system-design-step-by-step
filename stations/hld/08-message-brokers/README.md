@@ -12,6 +12,9 @@ Async communication, decoupling, buffering traffic peaks.
 ## Key takeaway
 A message broker is an internal queue between services that makes communication asynchronous, so the sender doesn't need the receiver to be up right now.
 
+## Picture
+![A queue soaks up the spike](picture.svg)
+
 ## My notes
 **Message broker**: a building block that uses a **queue** to store messages between senders and receivers. It's **used inside our system** and not exposed to outside clients.
 
@@ -28,8 +31,25 @@ A message broker is an internal queue between services that makes communication 
 
 Examples: Apache Kafka, RabbitMQ, Azure Service Bus / Event Hubs, Amazon SQS/SNS.
 
+## Examples
+### 1 · How big does the queue get?
+Tatkal opens: **20,000 bookings/s** arrive for 60 s; the payment step handles **3,000/s**.
+- Backlog grows by 17,000/s → after 60 s the queue holds **1,020,000** messages.
+- After the rush, it drains at 3,000/s → 1,020,000 / 3,000 = **340 s ≈ 6 minutes**.
+
+Users get "booking received, confirming…" right away instead of an error. Nothing crashed; work just waited.
+
+### 2 · Publish / subscribe: add a feature without touching the sender
+A food app like Zomato: the order service publishes `OrderPlaced`. Subscribers: restaurant tablet, rider assignment, invoice email, analytics.
+Later the business wants loyalty points: a new **Points service** subscribes to `OrderPlaced`. The order service code doesn't change at all.
+
+### 3 · Duplicates are normal; handle them
+Brokers usually deliver **at least once**. The payment consumer charges the card, then crashes before acknowledging the message, so the broker delivers it again.
+Fix: before charging, check a `processed_orders` table for the order id; if it's there, just acknowledge. After 5 failed attempts, move the message to a **dead-letter queue** for a human to look at.
+
 ## Diagram
 ```mermaid
+%%{init: {"flowchart": {"padding": 28}}}%%
 flowchart LR
   S[Sender app] -- publish --> B[[Message broker queue]]
   B -- deliver when ready --> R1[Receiver A]

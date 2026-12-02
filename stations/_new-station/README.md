@@ -10,7 +10,13 @@ Copy this folder to `stations/hld/` or `stations/lld/` and rename it with the ne
 
 ## Key takeaway
 
+## Picture
+<!-- Drop an image next to this README and link it: ![What it shows](picture.svg) -->
+
 ## My notes
+
+## Examples
+_A real system or a small worked example with numbers._
 
 ## Diagram
 

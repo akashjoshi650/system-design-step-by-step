@@ -12,6 +12,9 @@ Requirements and API, functional diagram, final architecture.
 ## Key takeaway
 Forum design: define entities and REST URLs, draw one service per capability (users, posts & comments, votes, ranking, web app) with the right DB for each, then make it scale with an API gateway, CDN, cache, broker, replicas and AP databases.
 
+## Picture
+![The journey of one upvote](picture.svg)
+
 ## My notes
 A practice design (like Reddit) done in the course's three steps.
 
@@ -45,8 +48,29 @@ One service per capability, each with its own DB:
 - Votes go through a **message broker** ("votes topic"): the Votes service publishes vote events, the Ranking service consumes them asynchronously. Voting stays fast even under huge load, and ranking catches up.
 - Each DB is **replicated** (and sharded where needed). The NoSQL DBs are configured **AP** (available over consistent): a slightly old vote count is fine. Users stay in SQL.
 
+## Examples
+### 1 · The REST API
+| Action | Request |
+|---|---|
+| Front page | `GET /v1/posts?sort=hot&page=1` |
+| New post | `POST /v1/posts` |
+| Comment | `POST /v1/posts/{id}/comments` |
+| Upvote / downvote | `PUT /v1/posts/{id}/vote  {"dir": 1}` |
+
+`PUT` for votes: voting twice sets the same value, so a retry can't add a second vote. The votes table uses `(user_id, post_id)` as the key.
+
+### 2 · Ranking: new vs popular
+Reddit's old open-source "hot" formula, simplified: `score = log10(net votes) + age_bonus`, where a post 12.5 hours newer gets +1.
+- Post A: 100 net votes, 2 h old. Post B: 1,000 net votes, 12 h old.
+- B has +1 from votes (log10 1000 = 3 vs 2); A is 10 h newer, worth +0.8.
+- B stays above A, for now. 10× the votes is worth 12.5 hours of freshness.
+
+### 3 · Why an AP database for votes
+During a network problem it's fine if a vote count shows 1,203 instead of 1,205 for a few seconds, but it's not fine if voting returns errors. Users table (logins, emails) stays in SQL, where correctness matters more.
+
 ## Diagram
 ```mermaid
+%%{init: {"flowchart": {"padding": 28}}}%%
 flowchart LR
   U[User] --> CDN[CDN]
   U --> G[API gateway + cache]

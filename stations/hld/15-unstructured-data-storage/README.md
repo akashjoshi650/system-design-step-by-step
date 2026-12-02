@@ -12,6 +12,9 @@ Object storage and distributed file systems for blobs and media.
 ## Key takeaway
 Unstructured data (images, video, logs, backups) goes into blob storage: a distributed file system or, more often, an object store with buckets and cheaper storage tiers for rarely accessed data.
 
+## Picture
+![Object storage: buckets, keys, tiers](picture.svg)
+
 ## My notes
 **Unstructured data**: data that doesn't follow a structure, schema or model: images, audio, video, documents, logs, backups, ML datasets.
 **Blob**: **B**inary **L**arge **Ob**ject, i.e. one such file.
@@ -46,8 +49,29 @@ Cloud object stores split storage into tiers: **hot** = high availability and pe
 
 Move data down the tiers as it gets older (lifecycle rules) to save money.
 
+## Examples
+### 1 · Upload a photo without passing it through your servers
+1. App asks the backend: "I want to upload trip.jpg".
+2. Backend checks the user and returns a **pre-signed URL** for `u42/2026/trip.jpg`, valid 10 minutes.
+3. Phone uploads the 3 MB file **directly to the bucket** with that URL.
+4. Backend saves the key `u42/2026/trip.jpg` in the photos table (SQL), never the bytes.
+
+Your app servers never carry the heavy bytes, so they stay small.
+
+### 2 · What storage tiers save (illustrative prices)
+10 TB of photos. Say hot = ₹2, cool = ₹1, archive = ₹0.2 per GB per month.
+- All hot: 10,240 GB × ₹2 = **₹20,480 / month**
+- 2 TB hot + 3 TB cool + 5 TB archive = ₹4,096 + ₹3,072 + ₹1,024 = **₹8,192 / month**, 60% less.
+
+A lifecycle rule ("move to cool after 30 days, archive after 1 year") does it automatically. Catch: reading from archive can take hours and costs per GB read.
+
+### 3 · Object store vs distributed file system
+- **Object store** (Azure Blob, S3): user uploads, videos, backups, static websites; accessed over HTTP by key.
+- **DFS** (HDFS): huge files read in parallel by Spark or Hadoop batch jobs, e.g. a year of click logs.
+
 ## Diagram
 ```mermaid
+%%{init: {"flowchart": {"padding": 28}}}%%
 flowchart LR
   App[Service] -- PUT/GET over HTTP --> B[(Bucket / container)]
   B --> O1["object: key + content + metadata + ACL"]

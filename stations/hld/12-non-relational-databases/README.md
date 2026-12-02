@@ -12,6 +12,9 @@ Key-value, document, graph stores and their trade-offs.
 ## Key takeaway
 NoSQL databases drop the fixed table schema for flexible data models (key/value, document, graph) that are faster for simple reads and easier to scale, at the cost of complex queries and full ACID.
 
+## Picture
+![Three NoSQL shapes for three jobs](picture.svg)
+
 ## My notes
 **Non-relational (NoSQL) databases**: solve the drawbacks of relational DBs. They don't force a fixed table schema, so they give a **flexible structure**, **faster** simple queries (data that's read together is stored together) and **easier horizontal scaling**. In return they usually support **fewer analytical queries / joins** and weaker or limited ACID.
 
@@ -36,8 +39,34 @@ NoSQL databases drop the fixed table schema for flexible data models (key/value,
 ### When to use
 - Flexible / changing schema, very fast reads of simple data (cache, real-time big data), or massive scale that one relational server can't handle.
 
+## Examples
+### 1 · Key/value: sessions and OTPs (Redis)
+```
+SET session:8f2a '{"user":42,"role":"buyer"}' EX 1800   -- expires in 30 min
+GET session:8f2a
+SET otp:98xxxxxx10 4821 EX 60                        -- OTP valid 60 s
+```
+Lookups by exact key in about a millisecond; the store forgets expired keys on its own. You can't ask "all sessions of user 42" without a key for that.
+
+### 2 · Document: a product catalogue (MongoDB)
+A phone has `ram`, `5g`, `camera`; a shirt has `size`, `fabric`. In SQL that's dozens of mostly-empty columns. As documents, each product keeps only its own fields:
+```
+db.products.find({ "specs.5g": true, "price": { $lt: 20000 } })
+```
+
+### 3 · Graph: "people who bought this also bought"
+```
+MATCH (p:Product {sku:'PHN-128'})<-[:BOUGHT]-(u:User)-[:BOUGHT]->(other)
+RETURN other.name, count(*) AS n ORDER BY n DESC LIMIT 5
+```
+In SQL this is several self-joins on a huge orders table; a graph database follows the edges directly.
+
+### 4 · Wide-column: chat messages (Cassandra)
+Partition by `chat_id`, sort by `sent_at`. "Last 50 messages of this chat" reads one partition in order, and writes spread across many machines.
+
 ## Diagram
 ```mermaid
+%%{init: {"flowchart": {"padding": 28}}}%%
 flowchart LR
   K1[key 123] --> V1[1003]
   K2[key 057] --> V2["'David Brown'"]

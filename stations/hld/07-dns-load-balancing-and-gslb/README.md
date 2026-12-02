@@ -12,6 +12,9 @@ DNS load balancing, L4 vs L7, global server load balancing across regions.
 ## Key takeaway
 A load balancer spreads requests across a group of servers; DNS, hardware and software balancers work at one site, and GSLB picks the best data centre by location and health.
 
+## Picture
+![From a domain name to one server](picture.svg)
+
 ## My notes
 **Load balancer (LB)**: balances the load from client applications across a **group of servers**. It gives:
 - **Scalability**: add/remove servers behind it without clients knowing (works with autoscaling).
@@ -36,8 +39,28 @@ A load balancer spreads requests across a group of servers; DNS, hardware and so
 
 Real setups combine them: **GSLB → regional load balancer → servers**.
 
+## Examples
+### 1 · Round robin vs least connections
+Three servers. Most requests take 20 ms, but video uploads take 30 s.
+- **Round robin** keeps sending every 3rd request to S2, even while S2 is busy with five uploads.
+- **Least connections** sends the next request to the server with the fewest open requests, so S1 and S3 take the short ones.
+
+Use round robin when requests are similar, least connections when they vary a lot.
+
+### 2 · Why plain DNS load balancing is not enough
+`nslookup shop.example.com` returns 3 IPs. Clients cache the answer for the TTL (say 300 s). If one server dies, clients keep sending to the dead IP for up to 5 minutes, because DNS doesn't check health. A real load balancer (or GSLB) runs health checks and stops sending at once.
+
+### 3 · GSLB during a data-centre outage
+- Normal: users in Germany get the Frankfurt IP (20 ms), users in Canada get US East (25 ms).
+- Frankfurt fails its health checks → GSLB answers German users with the US East IP.
+- German users now see ~110 ms instead of 20 ms, but the site stays up.
+
+### 4 · Sticky sessions
+`hash(client IP) % 3` always picks the same server for a user, useful if a server keeps a cache for that user. Downside: if that server dies, those users lose their state, so store state outside the server when you can.
+
 ## Diagram
 ```mermaid
+%%{init: {"flowchart": {"padding": 28}}}%%
 flowchart LR
   DE[Client in Germany] -- DNS lookup --> G[GSLB]
   CA[Client in Canada] -- DNS lookup --> G

@@ -191,6 +191,15 @@ td.w{font-family:var(--f-mono);white-space:nowrap;font-variant-numeric:tabular-n
 .notes th{background:var(--bg)}
 .notes .old{border-top:1px dashed var(--line);padding-top:8px;color:var(--muted);white-space:pre-wrap}
 .notes .none{margin:0;color:var(--muted)}
+.notes figure{margin:2px 0 4px}
+.notes figure img{display:block;width:100%;height:auto;border-radius:14px;cursor:zoom-in}
+.notes figure.dg{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
+.notes figure.dg img{width:auto;max-width:100%;max-height:520px;margin:0 auto;border-radius:0}
+.notes .ex{display:grid;gap:10px;border:1px solid var(--line);border-left:4px solid var(--done);border-radius:8px;padding:10px 14px;background:var(--sheet)}
+.notes .ex>h3{margin:0;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--done)}
+.notes .ex h4{margin:6px 0 0;font-size:15px}
+.zoom{position:fixed;inset:0;z-index:99;background:rgba(5,12,22,.82);display:flex;align-items:center;justify-content:center;padding:12px;overflow:auto;cursor:zoom-out}
+.zoom img{max-width:none;width:min(1400px,190vw);height:auto;border-radius:14px}
 .st-body .notes{font-size:14px}
 .ride-nav small{display:block;font-family:var(--f-mono);font-size:11px;color:var(--muted)}
 .ghlink{font-family:var(--f-mono);font-size:12px;color:var(--accent);border:1px solid var(--line);border-radius:6px;padding:6px 10px;text-decoration:none}
@@ -200,7 +209,7 @@ td.w{font-family:var(--f-mono);white-space:nowrap;font-variant-numeric:tabular-n
 
 <div class="wrap">
   <header class="top">
-    <div class="applinks"><a href="https://github.com/akashjoshi650/system-design-step-by-step" target="_blank" rel="noopener">Notes repo ↗</a><button type="button" id="installBtn" hidden>⬇ Install app</button><span class="ver">app v3</span></div>
+    <div class="applinks"><a href="https://github.com/akashjoshi650/system-design-step-by-step" target="_blank" rel="noopener">Notes repo ↗</a><button type="button" id="installBtn" hidden>⬇ Install app</button><span class="ver">app v5</span></div>
     <div class="eyebrow">Akash's system design track · checked 28 Nov 2026</div>
     <h1>System Design Atlas</h1>
     <p class="lede">Two metro lines, HLD and LLD, ridden one station at a time. At each station: read the notes, watch the lesson, add proof, tick it done, then move to the next. Progress saves in this browser.</p>
@@ -475,7 +484,8 @@ const NT=typeof NOTES!=="undefined"?NOTES:{};
 function notesHTML(id){const n=NT[id],s=J.st[id]||{};
   const old=(s.take||s.note)?`<div class="old"><strong>Your earlier notes:</strong>\n${esc([s.take,s.note].filter(Boolean).join("\n"))}</div>`:"";
   if(!n)return `<div class="notes"><p class="none">Notes get added here when you reach this station.</p>${old}</div>`;
-  return `<div class="notes">${n.take?`<p class="take">${esc(n.take)}</p>`:""}${n.html}${n.trade?`<h4>Trade-offs</h4>${n.trade}`:""}${old}</div>`}
+  return `<div class="notes">${n.take?`<p class="take">${esc(n.take)}</p>`:""}${n.pic||""}${n.html}${n.ex?`<div class="ex"><h3>Examples</h3>${n.ex}</div>`:""}${n.diag?`<h4>Diagram</h4>${n.diag}`:""}${n.trade?`<h4>Trade-offs</h4>${n.trade}`:""}${old}</div>`}
+document.addEventListener("click",e=>{const z=document.querySelector(".zoom");if(z){z.remove();return}const im=e.target.closest(".notes figure img");if(!im)return;const d=document.createElement("div");d.className="zoom";d.innerHTML=`<img src="${im.src}" alt="${esc(im.alt)}">`;document.body.appendChild(d)});
 function stationsOf(L){const out=[];L.zones.forEach(([z,s])=>{out.push({zone:z});s.forEach(([id,t,map,hint,wb])=>out.push({id,t,map,hint,wb}))});
   if(J.mine[L.id].length){out.push({zone:"My stations"});J.mine[L.id].forEach(m=>out.push({id:m.id,t:m.t,mine:1,hint:"Your own station."}))}return out}
 function drawLines(){

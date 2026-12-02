@@ -12,6 +12,9 @@ Requirements and sequence diagram, functional diagram, final architecture.
 ## Key takeaway
 Marketplace design: map merchant and buyer flows with sequence diagrams, give each capability its own service and best-fit DB, process orders asynchronously through a broker, and scale with gateway, CDN, load-balanced instances and Lambda-style analytics.
 
+## Picture
+![The journey of one order](picture.svg)
+
 ## My notes
 A practice design (like Amazon / Flipkart) with two kinds of users: **merchants** (sell) and **buyers** (shop), plus external **payment** and **shipping** systems.
 
@@ -47,8 +50,30 @@ A practice design (like Amazon / Flipkart) with two kinds of users: **merchants*
 - **Cache** in front of the product catalogue (read-heavy).
 - Notifications on order and shipping events.
 
+## Examples
+### 1 · Merchant uploads 5,000 products
+CSV → Product management system → SQL (source of truth) → `ProductUpdated` events → Products document store (for product pages) and the Search index (for "phone under 20000"). Buyers never query the merchant's SQL directly.
+
+### 2 · Don't sell the last unit twice
+Big sale, 1 unit left, 50 buyers click at once:
+```
+UPDATE inventory SET qty = qty - 1 WHERE sku = 'PHN-128' AND qty > 0;
+```
+Only one update finds `qty > 0` and changes a row; the other 49 get "0 rows updated" → "sold out". No lock held across the whole checkout.
+
+### 3 · Payment fails after the order is placed (saga)
+1. Orders saves the order as `PENDING`, Inventory reserves 1 unit (expires in 15 min).
+2. Payments tries the card: declined → publishes `PaymentFailed`.
+3. Order recovery marks the order `CANCELLED`; Inventory releases the unit; Notifications sends "payment failed, try again".
+
+No single transaction spans 4 services; each step has an **undo** step instead.
+
+### 4 · Why the order call is fast
+The buyer waits only for: save order + reserve stock ≈ 300 ms. Payment, courier booking, emails and analytics all happen after the reply, from the broker, and each one retries on its own.
+
 ## Diagram
 ```mermaid
+%%{init: {"flowchart": {"padding": 28}}}%%
 flowchart LR
   B[Buyer] --> CDN[CDN] & G[API gateway]
   M[Merchant] --> PMS[Product mgmt system] --> SQL[(SQL)]

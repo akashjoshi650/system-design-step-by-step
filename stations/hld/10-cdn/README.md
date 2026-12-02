@@ -12,6 +12,9 @@ Edge caching of static and dynamic content, push vs pull.
 ## Key takeaway
 A CDN is a global network of servers in strategic places that keeps content close to users to speed up delivery; content gets there by pull (on first request) or push (published ahead of time).
 
+## Picture
+![A CDN puts copies near the user](picture.svg)
+
 ## My notes
 **CDN (Content Delivery Network)**: a globally distributed network of servers placed in strategic locations (edge / points of presence).
 
@@ -31,8 +34,24 @@ A CDN is a global network of servers in strategic places that keeps content clos
 - We **publish** the content to the CDN ourselves, ahead of time, whenever it changes.
 - ✅ No slow first request; full control of what's there and when it's updated; good for big files that rarely change, or for low-traffic sites. ❌ More work for us; we must republish on every change.
 
+## Examples
+### 1 · What the hit ratio saves
+1,000,000 image requests during a match, CDN hit ratio 95%:
+- Origin gets only 5% = **50,000** requests instead of 1,000,000 (20× less load).
+- 95% of users get the image from a nearby edge in ~8 ms instead of ~45 ms from the origin.
+
+### 2 · Telling the CDN what to cache
+- `app.4f9c2e.js` → `Cache-Control: public, max-age=31536000, immutable`. The hash in the file name changes on every build, so it can be cached for a year.
+- `index.html` → `Cache-Control: public, max-age=60`. Short, so a new release shows up within a minute.
+- `/api/me` → `Cache-Control: private, no-store`. Personal data must never sit in a shared cache.
+
+### 3 · Pull vs push in practice
+- **Pull:** an old match highlight from 2019. The first viewer in Chennai causes one fetch from origin; everyone after gets the edge copy.
+- **Push:** the final-over highlight. Upload it to all edges before the notification goes out to 5 crore phones, so the first wave doesn't hammer the origin.
+
 ## Diagram
 ```mermaid
+%%{init: {"flowchart": {"padding": 28}}}%%
 flowchart LR
   U[End user] -- request --> CDN[CDN edge]
   CDN -- miss: pull asset --> O[Origin server]

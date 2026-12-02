@@ -12,6 +12,9 @@ Tables, schemas, transactions and when SQL fits.
 ## Key takeaway
 Relational databases define each table's schema ahead of time, which gives powerful queries, efficient storage and ACID transactions; the price is rigid structure and harder horizontal scaling.
 
+## Picture
+![Tables, keys and one ACID transaction](picture.svg)
+
 ## My notes
 **Relational database**: data is stored in **tables**; each row is a record, each column an attribute.
 
@@ -41,6 +44,36 @@ Relational databases define each table's schema ahead of time, which gives power
 When data is **structured and related**, you need **complex queries**, and **correctness matters** (payments, orders, inventory, bookings).
 
 Examples: PostgreSQL, MySQL, SQL Server, Azure SQL.
+
+## Examples
+### 1 · A schema for a college
+```
+students(id PK, name, branch)
+courses(id PK, title, credits)
+enrollments(student_id FK → students.id, course_id FK → courses.id, grade)
+```
+"Which courses did Asha take and what did she get?"
+```
+SELECT c.title, e.grade
+FROM enrollments e JOIN courses c ON c.id = e.course_id
+WHERE e.student_id = 1;
+```
+Many-to-many needs a join table; the database refuses an enrollment for a student that doesn't exist (foreign key).
+
+### 2 · Atomicity saves a transfer
+The server crashes after `balance - 500` on Asha but before `+ 500` on Ravi. On restart the database rolls back the unfinished transaction: Asha still has ₹2,000, Ravi ₹300. Money never disappears halfway.
+
+### 3 · Isolation: two people, one last seat
+Both click "Book" on seat 23A at the same moment.
+```
+BEGIN;
+SELECT status FROM seats WHERE id = '23A' FOR UPDATE;  -- locks the row
+UPDATE seats SET status = 'booked', user_id = 7 WHERE id = '23A';
+COMMIT;
+```
+The second transaction waits for the lock, then sees `booked` and shows "seat taken". No double booking.
+
+**Use SQL when:** data is related, structure is known, and correctness matters: banking, bookings, inventory, HR.
 
 ## Trade-offs and when NOT to use it
 - Choose SQL when correctness and relationships matter; choose NoSQL (station 12) when you need flexible schemas, very fast simple reads or massive scale.

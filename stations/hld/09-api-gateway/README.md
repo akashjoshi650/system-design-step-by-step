@@ -12,6 +12,9 @@ One entry point: routing, auth, rate limits, caching.
 ## Key takeaway
 An API gateway is the single entry point that composes many internal services behind one API and handles security, routing, caching, monitoring and protocol translation in one place, without any business logic.
 
+## Picture
+![Without vs with an API gateway](picture.svg)
+
 ## My notes
 **API gateway**: follows the **API composition** pattern. Clients call **one single service** (the gateway), which hides the internal services (frontend, users, video, comments…) behind it.
 
@@ -30,8 +33,28 @@ An API gateway is the single entry point that composes many internal services be
 
 Examples: Azure API Management, AWS API Gateway, Kong, NGINX.
 
+## Examples
+### 1 · One home-screen call, followed through the gateway
+The app sends `GET /api/v1/home` with a JWT.
+1. **Auth:** the gateway checks the token signature and expiry → user 42.
+2. **Rate limit:** user 42 is at 37 of 100 requests this minute → allowed.
+3. **Routing + composition:** it calls Users (name, avatar), Recommend (20 videos) and Continue-watching in parallel.
+4. **Cache:** the trending list is the same for everyone, so it comes from the gateway cache (60 s).
+5. It returns **one JSON** to the phone and logs latency per backend.
+
+Without the gateway the phone would make 4 calls over a slow mobile network and each service would check the token itself.
+
+### 2 · Protocol translation
+A partner bank still sends SOAP/XML. The gateway turns it into a gRPC call to the internal Payments service and turns the reply back into XML. Payments never knows SOAP exists.
+
+### 3 · What does NOT belong in the gateway
+"Give 10% off to users from Pune" is business logic and belongs in the Pricing service. Put it in the gateway and every rule change needs a gateway release, and the gateway becomes a hidden monolith.
+
+Real products: Azure API Management, AWS API Gateway, Kong, NGINX, Spring Cloud Gateway.
+
 ## Diagram
 ```mermaid
+%%{init: {"flowchart": {"padding": 28}}}%%
 flowchart LR
   W[Web: REST/JSON] --> G[API gateway]
   M[Mobile: REST/JSON] --> G
