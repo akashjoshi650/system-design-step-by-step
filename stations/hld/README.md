@@ -49,29 +49,31 @@ HLD LINE
  ┃
  ┣━━ BEYOND THE COURSE (FREE RESOURCES)
  ○  23  Caching
- ○  24  Consistency models
- ○  25  Consensus
- ○  26  Transactions & sagas
- ○  27  Rate limiting
- ○  28  Observability
- ○  29  Auth & security
+ ○  24  Redis
+ ○  25  Kafka
+ ○  26  Consistency models
+ ○  27  Consensus
+ ○  28  Transactions & sagas
+ ○  29  Rate limiting
+ ○  30  Observability
+ ○  31  Auth & security
  ┃
  ┣━━ INTERVIEW CASE STUDIES
- ○  30  URL shortener
- ○  31  Chat app
- ○  32  News feed
- ○  33  Video streaming
- ○  34  Ride sharing
- ○  35  Ticketing & payments
+ ○  32  URL shortener
+ ○  33  Chat app
+ ○  34  News feed
+ ○  35  Video streaming
+ ○  36  Ride sharing
+ ○  37  Ticketing & payments
  ┃
  ┣━━ AI SYSTEMS
- ○  36  RAG system
- ○  37  LLM serving & cost
+ ○  38  RAG system
+ ○  39  LLM serving & cost
  ┃
  🏁 end of the line
 ```
 
-## Stations (37)
+## Stations (39)
 Tick ⬜ → ✅ as you finish each one.
 
 **1 · Requirements & architectural drivers**
@@ -126,23 +128,26 @@ Tick ⬜ → ✅ as you finish each one.
 **Beyond the course (free resources)**
 
 - ⬜ [23 · Caching](./23-caching/)
-- ⬜ [24 · Consistency models](./24-consistency-models/)
-- ⬜ [25 · Consensus](./25-consensus/)
-- ⬜ [26 · Transactions & sagas](./26-transactions-and-sagas/)
-- ⬜ [27 · Rate limiting](./27-rate-limiting/)
-- ⬜ [28 · Observability](./28-observability/)
-- ⬜ [29 · Auth & security](./29-auth-and-security/)
+- ⬜ [24 · Redis](./24-redis/)
+- ⬜ [25 · Kafka](./25-kafka/)
+- ⬜ [26 · Consistency models](./26-consistency-models/)
+- ⬜ [27 · Consensus](./27-consensus/)
+- ⬜ [28 · Transactions & sagas](./28-transactions-and-sagas/)
+- ⬜ [29 · Rate limiting](./29-rate-limiting/)
+- ⬜ [30 · Observability](./30-observability/)
+- ⬜ [31 · Auth & security](./31-auth-and-security/)
 
 **Interview case studies**
 
-- ⬜ [30 · URL shortener](./30-url-shortener/)
-- ⬜ [31 · Chat app](./31-chat-app/)
-- ⬜ [32 · News feed](./32-news-feed/)
-- ⬜ [33 · Video streaming](./33-video-streaming/)
-- ⬜ [34 · Ride sharing](./34-ride-sharing/)
-- ⬜ [35 · Ticketing & payments](./35-ticketing-and-payments/)
+- ⬜ [32 · URL shortener](./32-url-shortener/)
+- ⬜ [33 · Chat app](./33-chat-app/)
+- ⬜ [34 · News feed](./34-news-feed/)
+- ⬜ [35 · Video streaming](./35-video-streaming/)
+- ⬜ [36 · Ride sharing](./36-ride-sharing/)
+- ⬜ [37 · Ticketing & payments](./37-ticketing-and-payments/)
 
 **AI systems**
 
-- ⬜ [36 · RAG system](./36-rag-system/)
-- ⬜ [37 · LLM serving & cost](./37-llm-serving-and-cost/)
+- ⬜ [38 · RAG system](./38-rag-system/)
+- ⬜ [39 · LLM serving & cost](./39-llm-serving-and-cost/)
+

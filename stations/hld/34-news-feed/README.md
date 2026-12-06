@@ -1,15 +1,15 @@
-🔵 **HLD line** › AI systems › Station 37 of 37
+🔵 **HLD line** › Interview case studies › Station 34 of 39
 
-… ─ [○ 35 Ticketing & payments](../35-ticketing-and-payments/) ─ [○ 36 RAG system](../36-rag-system/) ─ **● 37 LLM serving & cost**
+… ─ [○ 32 URL shortener](../32-url-shortener/) ─ [○ 33 Chat app](../33-chat-app/) ─ **● 34 News feed** ─ [○ 35 Video streaming](../35-video-streaming/) ─ [○ 36 Ride sharing](../36-ride-sharing/) ─ …
 
-# 37 · LLM serving & cost
+# 34 · News feed
 
 **Status:** ⬜ Not started  <!-- change to ✅ Done · YYYY-MM-DD, and tick this station in the line map and the main README -->
 
 ## What this station covers
-- Batching, KV cache, streaming tokens
-- Prompt caching, model routing
-- Latency and token cost budgets, rate limits per tenant
+- Fan-out on write vs read
+- Ranking, celebrity problem
+- Push notification pipeline
 
 ## Key takeaway
 _One line you'd say in an interview._
@@ -32,11 +32,10 @@ flowchart LR
 - [ ] Code, diagram or write-up (put files in this folder or link a repo):
 
 ## Free resources
-- [vLLM docs](https://docs.vllm.ai/)
-- [Azure OpenAI architecture guidance](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/)
+- [Hello Interview: news feed](https://www.hellointerview.com/learn/system-design/problem-breakdowns/fb-news-feed)
 
 ## Questions I still have
 
 
 ---
-[⬅ 36 RAG system](../36-rag-system/) · [🗺 HLD line map](../) · End of the line 🏁
+[⬅ 33 Chat app](../33-chat-app/) · [🗺 HLD line map](../) · [35 Video streaming ➡](../35-video-streaming/)

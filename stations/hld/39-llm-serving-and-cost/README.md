@@ -1,15 +1,15 @@
-🔵 **HLD line** › Interview case studies › Station 34 of 37
+🔵 **HLD line** › AI systems › Station 39 of 39
 
-… ─ [○ 32 News feed](../32-news-feed/) ─ [○ 33 Video streaming](../33-video-streaming/) ─ **● 34 Ride sharing** ─ [○ 35 Ticketing & payments](../35-ticketing-and-payments/) ─ [○ 36 RAG system](../36-rag-system/) ─ …
+… ─ [○ 37 Ticketing & payments](../37-ticketing-and-payments/) ─ [○ 38 RAG system](../38-rag-system/) ─ **● 39 LLM serving & cost**
 
-# 34 · Ride sharing
+# 39 · LLM serving & cost
 
 **Status:** ⬜ Not started  <!-- change to ✅ Done · YYYY-MM-DD, and tick this station in the line map and the main README -->
 
 ## What this station covers
-- Geo-indexing: geohash, quadtree
-- Matching and dispatch
-- Surge and location updates at scale
+- Batching, KV cache, streaming tokens
+- Prompt caching, model routing
+- Latency and token cost budgets, rate limits per tenant
 
 ## Key takeaway
 _One line you'd say in an interview._
@@ -32,10 +32,11 @@ flowchart LR
 - [ ] Code, diagram or write-up (put files in this folder or link a repo):
 
 ## Free resources
-- [Hello Interview: Uber](https://www.hellointerview.com/learn/system-design/problem-breakdowns/uber)
+- [vLLM docs](https://docs.vllm.ai/)
+- [Azure OpenAI architecture guidance](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/)
 
 ## Questions I still have
 
 
 ---
-[⬅ 33 Video streaming](../33-video-streaming/) · [🗺 HLD line map](../) · [35 Ticketing & payments ➡](../35-ticketing-and-payments/)
+[⬅ 38 RAG system](../38-rag-system/) · [🗺 HLD line map](../) · End of the line 🏁

@@ -2,7 +2,7 @@
 
 # NN · Station name
 
-Copy this folder to `stations/hld/` or `stations/lld/` and rename it with the next number, e.g. `38-bloom-filters`. Then add it to that line's README and to the main README, and add it in the app with **Add** at the bottom of the line.
+Copy this folder to `stations/hld/` or `stations/lld/` and rename it with the next number, e.g. `40-bloom-filters`. Then add it to that line's README and to the main README, and add it in the app with **Add** at the bottom of the line.
 
 **Status:** ⬜ Not started
 

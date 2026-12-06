@@ -1,4 +1,4 @@
-🔵 **HLD line** › 6 · Software architecture patterns › Station 18 of 37 · Course workbook p. 30–32
+🔵 **HLD line** › 6 · Software architecture patterns › Station 18 of 39 · Course workbook p. 30–32
 
 … ─ [○ 16 Multi-tier architecture](../16-multi-tier-architecture/) ─ [○ 17 Microservices](../17-microservices/) ─ **● 18 Event-driven architecture** ─ [○ 19 Tumbling & session windows](../19-tumbling-and-session-windows/) ─ [○ 20 Batch, real-time & Lambda architecture](../20-batch-real-time-and-lambda-architecture/) ─ …
 

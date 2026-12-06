@@ -1,15 +1,15 @@
-🔵 **HLD line** › Interview case studies › Station 35 of 37
+🔵 **HLD line** › Interview case studies › Station 35 of 39
 
-… ─ [○ 33 Video streaming](../33-video-streaming/) ─ [○ 34 Ride sharing](../34-ride-sharing/) ─ **● 35 Ticketing & payments** ─ [○ 36 RAG system](../36-rag-system/) ─ [○ 37 LLM serving & cost](../37-llm-serving-and-cost/)
+… ─ [○ 33 Chat app](../33-chat-app/) ─ [○ 34 News feed](../34-news-feed/) ─ **● 35 Video streaming** ─ [○ 36 Ride sharing](../36-ride-sharing/) ─ [○ 37 Ticketing & payments](../37-ticketing-and-payments/) ─ …
 
-# 35 · Ticketing & payments
+# 35 · Video streaming
 
 **Status:** ⬜ Not started  <!-- change to ✅ Done · YYYY-MM-DD, and tick this station in the line map and the main README -->
 
 ## What this station covers
-- Seat holds and double-booking
-- Idempotent payments, ledgers
-- Handling flash sales
+- Upload, transcoding pipeline
+- Adaptive bitrate (HLS/DASH)
+- CDN strategy
 
 ## Key takeaway
 _One line you'd say in an interview._
@@ -32,10 +32,10 @@ flowchart LR
 - [ ] Code, diagram or write-up (put files in this folder or link a repo):
 
 ## Free resources
-- [Hello Interview: Ticketmaster](https://www.hellointerview.com/learn/system-design/problem-breakdowns/ticketmaster)
+- [Netflix Tech Blog](https://netflixtechblog.com/)
 
 ## Questions I still have
 
 
 ---
-[⬅ 34 Ride sharing](../34-ride-sharing/) · [🗺 HLD line map](../) · [36 RAG system ➡](../36-rag-system/)
+[⬅ 34 News feed](../34-news-feed/) · [🗺 HLD line map](../) · [36 Ride sharing ➡](../36-ride-sharing/)

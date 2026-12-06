@@ -1,13 +1,13 @@
-🔵 **HLD line** › Beyond the course (free resources) › Station 29 of 37
+🔵 **HLD line** › Beyond the course (free resources) › Station 29 of 39
 
-… ─ [○ 27 Rate limiting](../27-rate-limiting/) ─ [○ 28 Observability](../28-observability/) ─ **● 29 Auth & security** ─ [○ 30 URL shortener](../30-url-shortener/) ─ [○ 31 Chat app](../31-chat-app/) ─ …
+… ─ [○ 27 Consensus](../27-consensus/) ─ [○ 28 Transactions & sagas](../28-transactions-and-sagas/) ─ **● 29 Rate limiting** ─ [○ 30 Observability](../30-observability/) ─ [○ 31 Auth & security](../31-auth-and-security/) ─ …
 
-# 29 · Auth & security
+# 29 · Rate limiting
 
 **Status:** ⬜ Not started  <!-- change to ✅ Done · YYYY-MM-DD, and tick this station in the line map and the main README -->
 
 ## What this station covers
-OAuth/OIDC, JWT, Entra ID.
+Token bucket, sliding window.
 
 ## Key takeaway
 _One line you'd say in an interview._
@@ -30,11 +30,10 @@ flowchart LR
 - [ ] Code, diagram or write-up (put files in this folder or link a repo):
 
 ## Free resources
-- [OWASP Top 10](https://owasp.org/www-project-top-ten/)
-- [OAuth 2.0 simplified](https://www.oauth.com/)
+- [Rate limiting (Hello Interview, free)](https://www.hellointerview.com/learn/system-design/problem-breakdowns/distributed-rate-limiter)
 
 ## Questions I still have
 
 
 ---
-[⬅ 28 Observability](../28-observability/) · [🗺 HLD line map](../) · [30 URL shortener ➡](../30-url-shortener/)
+[⬅ 28 Transactions & sagas](../28-transactions-and-sagas/) · [🗺 HLD line map](../) · [30 Observability ➡](../30-observability/)

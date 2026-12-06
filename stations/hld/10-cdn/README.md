@@ -1,4 +1,4 @@
-🔵 **HLD line** › 4 · Architectural building blocks › Station 10 of 37 · Course workbook p. 21
+🔵 **HLD line** › 4 · Architectural building blocks › Station 10 of 39 · Course workbook p. 21
 
 … ─ [○ 08 Message brokers](../08-message-brokers/) ─ [○ 09 API gateway](../09-api-gateway/) ─ **● 10 CDN** ─ [○ 11 Relational databases & ACID](../11-relational-databases-and-acid/) ─ [○ 12 Non-relational databases](../12-non-relational-databases/) ─ …
 

@@ -1,4 +1,4 @@
-🔵 **HLD line** › 4 · Architectural building blocks › Station 09 of 37 · Course workbook p. 19–20
+🔵 **HLD line** › 4 · Architectural building blocks › Station 09 of 39 · Course workbook p. 19–20
 
 … ─ [○ 07 DNS, load balancing & GSLB](../07-dns-load-balancing-and-gslb/) ─ [○ 08 Message brokers](../08-message-brokers/) ─ **● 09 API gateway** ─ [○ 10 CDN](../10-cdn/) ─ [○ 11 Relational databases & ACID](../11-relational-databases-and-acid/) ─ …
 

@@ -1,4 +1,4 @@
-🔵 **HLD line** › 3 · API design › Station 06 of 37 · Course workbook p. 12–15
+🔵 **HLD line** › 3 · API design › Station 06 of 39 · Course workbook p. 12–15
 
 … ─ [○ 04 Availability & fault tolerance](../04-availability-and-fault-tolerance/) ─ [○ 05 SLA, SLO, SLI](../05-sla-slo-sli/) ─ **● 06 API design: RPC & REST** ─ [○ 07 DNS, load balancing & GSLB](../07-dns-load-balancing-and-gslb/) ─ [○ 08 Message brokers](../08-message-brokers/) ─ …
 

@@ -1,4 +1,4 @@
-🔵 **HLD line** › 2 · Quality attributes › Station 05 of 37 · Course workbook p. 11
+🔵 **HLD line** › 2 · Quality attributes › Station 05 of 39 · Course workbook p. 11
 
 … ─ [○ 03 Scalability](../03-scalability/) ─ [○ 04 Availability & fault tolerance](../04-availability-and-fault-tolerance/) ─ **● 05 SLA, SLO, SLI** ─ [○ 06 API design: RPC & REST](../06-api-design-rpc-and-rest/) ─ [○ 07 DNS, load balancing & GSLB](../07-dns-load-balancing-and-gslb/) ─ …
 

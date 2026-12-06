@@ -1,4 +1,4 @@
-🔵 **HLD line** › 6 · Software architecture patterns › Station 17 of 37 · Course workbook p. 29
+🔵 **HLD line** › 6 · Software architecture patterns › Station 17 of 39 · Course workbook p. 29
 
 … ─ [○ 15 Unstructured data storage](../15-unstructured-data-storage/) ─ [○ 16 Multi-tier architecture](../16-multi-tier-architecture/) ─ **● 17 Microservices** ─ [○ 18 Event-driven architecture](../18-event-driven-architecture/) ─ [○ 19 Tumbling & session windows](../19-tumbling-and-session-windows/) ─ …
 

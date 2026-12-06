@@ -1,4 +1,4 @@
-🔵 **HLD line** › 1 · Requirements & architectural drivers › Station 01 of 37 · Course workbook p. 1–4
+🔵 **HLD line** › 1 · Requirements & architectural drivers › Station 01 of 39 · Course workbook p. 1–4
 
 **● 01 Requirements & architectural drivers** ─ [○ 02 Performance](../02-performance/) ─ [○ 03 Scalability](../03-scalability/) ─ …
 

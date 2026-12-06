@@ -1,13 +1,13 @@
-🔵 **HLD line** › Beyond the course (free resources) › Station 28 of 37
+🔵 **HLD line** › Beyond the course (free resources) › Station 27 of 39
 
-… ─ [○ 26 Transactions & sagas](../26-transactions-and-sagas/) ─ [○ 27 Rate limiting](../27-rate-limiting/) ─ **● 28 Observability** ─ [○ 29 Auth & security](../29-auth-and-security/) ─ [○ 30 URL shortener](../30-url-shortener/) ─ …
+… ─ [○ 25 Kafka](../25-kafka/) ─ [○ 26 Consistency models](../26-consistency-models/) ─ **● 27 Consensus** ─ [○ 28 Transactions & sagas](../28-transactions-and-sagas/) ─ [○ 29 Rate limiting](../29-rate-limiting/) ─ …
 
-# 28 · Observability
+# 27 · Consensus
 
 **Status:** ⬜ Not started  <!-- change to ✅ Done · YYYY-MM-DD, and tick this station in the line map and the main README -->
 
 ## What this station covers
-Logs, metrics, traces.
+Raft, leader election.
 
 ## Key takeaway
 _One line you'd say in an interview._
@@ -30,11 +30,11 @@ flowchart LR
 - [ ] Code, diagram or write-up (put files in this folder or link a repo):
 
 ## Free resources
-- [OpenTelemetry docs](https://opentelemetry.io/docs/)
-- [Google SRE book: SLOs](https://sre.google/sre-book/service-level-objectives/)
+- [Raft visualised (Secret Lives of Data)](https://thesecretlivesofdata.com/raft/)
+- [Raft site](https://raft.github.io/)
 
 ## Questions I still have
 
 
 ---
-[⬅ 27 Rate limiting](../27-rate-limiting/) · [🗺 HLD line map](../) · [29 Auth & security ➡](../29-auth-and-security/)
+[⬅ 26 Consistency models](../26-consistency-models/) · [🗺 HLD line map](../) · [28 Transactions & sagas ➡](../28-transactions-and-sagas/)

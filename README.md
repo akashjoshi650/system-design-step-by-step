@@ -5,7 +5,7 @@
 My HLD + LLD learning journey, ridden like two metro lines, one station at a time.
 
 ```text
- 🔵 HLD LINE  ●━━━○━━━○━━━○━━━○━━ … ━━○  37 stations   (Pogrebinsky course order, workbook pages)
+ 🔵 HLD LINE  ●━━━○━━━○━━━○━━━○━━ … ━━○  39 stations   (Pogrebinsky course order, workbook pages)
  🟠 LLD LINE  ●━━━○━━━○━━━○━━━○━━ … ━━○  23 stations   (OOP → SOLID → patterns → LLD problems)
 ```
 
@@ -38,7 +38,7 @@ Run it locally instead: `app/serve.bat` (or `python app/serve.py`) → http://lo
 
 > Course workbooks and other paid PDFs stay on my machine. `.gitignore` blocks `*.pdf`; stations only cite page numbers.
 
-## 🔵 HLD line · 37 stations
+## 🔵 HLD line · 39 stations
 
 | # | Station | Workbook | Done |
 |---|---|---|---|
@@ -75,22 +75,24 @@ Run it locally instead: `app/serve.bat` (or `python app/serve.py`) → http://lo
 | 22 | [E-commerce marketplace design](stations/hld/22-e-commerce-marketplace-design/) | p. 42–45 | ⬜ |
 | | **Beyond the course (free resources)** | | |
 | 23 | [Caching](stations/hld/23-caching/) |  | ⬜ |
-| 24 | [Consistency models](stations/hld/24-consistency-models/) |  | ⬜ |
-| 25 | [Consensus](stations/hld/25-consensus/) |  | ⬜ |
-| 26 | [Transactions & sagas](stations/hld/26-transactions-and-sagas/) |  | ⬜ |
-| 27 | [Rate limiting](stations/hld/27-rate-limiting/) |  | ⬜ |
-| 28 | [Observability](stations/hld/28-observability/) |  | ⬜ |
-| 29 | [Auth & security](stations/hld/29-auth-and-security/) |  | ⬜ |
+| 24 | [Redis](stations/hld/24-redis/) |  | ⬜ |
+| 25 | [Kafka](stations/hld/25-kafka/) |  | ⬜ |
+| 26 | [Consistency models](stations/hld/26-consistency-models/) |  | ⬜ |
+| 27 | [Consensus](stations/hld/27-consensus/) |  | ⬜ |
+| 28 | [Transactions & sagas](stations/hld/28-transactions-and-sagas/) |  | ⬜ |
+| 29 | [Rate limiting](stations/hld/29-rate-limiting/) |  | ⬜ |
+| 30 | [Observability](stations/hld/30-observability/) |  | ⬜ |
+| 31 | [Auth & security](stations/hld/31-auth-and-security/) |  | ⬜ |
 | | **Interview case studies** | | |
-| 30 | [URL shortener](stations/hld/30-url-shortener/) |  | ⬜ |
-| 31 | [Chat app](stations/hld/31-chat-app/) |  | ⬜ |
-| 32 | [News feed](stations/hld/32-news-feed/) |  | ⬜ |
-| 33 | [Video streaming](stations/hld/33-video-streaming/) |  | ⬜ |
-| 34 | [Ride sharing](stations/hld/34-ride-sharing/) |  | ⬜ |
-| 35 | [Ticketing & payments](stations/hld/35-ticketing-and-payments/) |  | ⬜ |
+| 32 | [URL shortener](stations/hld/32-url-shortener/) |  | ⬜ |
+| 33 | [Chat app](stations/hld/33-chat-app/) |  | ⬜ |
+| 34 | [News feed](stations/hld/34-news-feed/) |  | ⬜ |
+| 35 | [Video streaming](stations/hld/35-video-streaming/) |  | ⬜ |
+| 36 | [Ride sharing](stations/hld/36-ride-sharing/) |  | ⬜ |
+| 37 | [Ticketing & payments](stations/hld/37-ticketing-and-payments/) |  | ⬜ |
 | | **AI systems** | | |
-| 36 | [RAG system](stations/hld/36-rag-system/) |  | ⬜ |
-| 37 | [LLM serving & cost](stations/hld/37-llm-serving-and-cost/) |  | ⬜ |
+| 38 | [RAG system](stations/hld/38-rag-system/) |  | ⬜ |
+| 39 | [LLM serving & cost](stations/hld/39-llm-serving-and-cost/) |  | ⬜ |
 
 ## 🟠 LLD line · 23 stations
 

@@ -1,4 +1,4 @@
-🔵 **HLD line** › 4 · Architectural building blocks › Station 07 of 37 · Course workbook p. 16–17
+🔵 **HLD line** › 4 · Architectural building blocks › Station 07 of 39 · Course workbook p. 16–17
 
 … ─ [○ 05 SLA, SLO, SLI](../05-sla-slo-sli/) ─ [○ 06 API design: RPC & REST](../06-api-design-rpc-and-rest/) ─ **● 07 DNS, load balancing & GSLB** ─ [○ 08 Message brokers](../08-message-brokers/) ─ [○ 09 API gateway](../09-api-gateway/) ─ …
 

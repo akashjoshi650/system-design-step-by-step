@@ -1,8 +1,8 @@
-🔵 **HLD line** › Beyond the course (free resources) › Station 26 of 37
+🔵 **HLD line** › Beyond the course (free resources) › Station 28 of 39
 
-… ─ [○ 24 Consistency models](../24-consistency-models/) ─ [○ 25 Consensus](../25-consensus/) ─ **● 26 Transactions & sagas** ─ [○ 27 Rate limiting](../27-rate-limiting/) ─ [○ 28 Observability](../28-observability/) ─ …
+… ─ [○ 26 Consistency models](../26-consistency-models/) ─ [○ 27 Consensus](../27-consensus/) ─ **● 28 Transactions & sagas** ─ [○ 29 Rate limiting](../29-rate-limiting/) ─ [○ 30 Observability](../30-observability/) ─ …
 
-# 26 · Transactions & sagas
+# 28 · Transactions & sagas
 
 **Status:** ⬜ Not started  <!-- change to ✅ Done · YYYY-MM-DD, and tick this station in the line map and the main README -->
 
@@ -37,4 +37,4 @@ flowchart LR
 
 
 ---
-[⬅ 25 Consensus](../25-consensus/) · [🗺 HLD line map](../) · [27 Rate limiting ➡](../27-rate-limiting/)
+[⬅ 27 Consensus](../27-consensus/) · [🗺 HLD line map](../) · [29 Rate limiting ➡](../29-rate-limiting/)

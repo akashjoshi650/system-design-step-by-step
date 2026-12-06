@@ -1,4 +1,4 @@
-🔵 **HLD line** › 5 · Data storage at global scale › Station 14 of 37 · Course workbook p. 26
+🔵 **HLD line** › 5 · Data storage at global scale › Station 14 of 39 · Course workbook p. 26
 
 … ─ [○ 12 Non-relational databases](../12-non-relational-databases/) ─ [○ 13 Indexing, replication & sharding](../13-indexing-replication-and-sharding/) ─ **● 14 CAP theorem** ─ [○ 15 Unstructured data storage](../15-unstructured-data-storage/) ─ [○ 16 Multi-tier architecture](../16-multi-tier-architecture/) ─ …
 
