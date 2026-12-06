@@ -1,15 +1,13 @@
-🔵 **HLD line** › Interview case studies › Station 33 of 37
+🔵 **HLD line** › Beyond the course (free resources) › Station 31 of 39
 
-… ─ [○ 31 Chat app](../31-chat-app/) ─ [○ 32 News feed](../32-news-feed/) ─ **● 33 Video streaming** ─ [○ 34 Ride sharing](../34-ride-sharing/) ─ [○ 35 Ticketing & payments](../35-ticketing-and-payments/) ─ …
+… ─ [○ 29 Rate limiting](../29-rate-limiting/) ─ [○ 30 Observability](../30-observability/) ─ **● 31 Auth & security** ─ [○ 32 URL shortener](../32-url-shortener/) ─ [○ 33 Chat app](../33-chat-app/) ─ …
 
-# 33 · Video streaming
+# 31 · Auth & security
 
 **Status:** ⬜ Not started  <!-- change to ✅ Done · YYYY-MM-DD, and tick this station in the line map and the main README -->
 
 ## What this station covers
-- Upload, transcoding pipeline
-- Adaptive bitrate (HLS/DASH)
-- CDN strategy
+OAuth/OIDC, JWT, Entra ID.
 
 ## Key takeaway
 _One line you'd say in an interview._
@@ -32,10 +30,11 @@ flowchart LR
 - [ ] Code, diagram or write-up (put files in this folder or link a repo):
 
 ## Free resources
-- [Netflix Tech Blog](https://netflixtechblog.com/)
+- [OWASP Top 10](https://owasp.org/www-project-top-ten/)
+- [OAuth 2.0 simplified](https://www.oauth.com/)
 
 ## Questions I still have
 
 
 ---
-[⬅ 32 News feed](../32-news-feed/) · [🗺 HLD line map](../) · [34 Ride sharing ➡](../34-ride-sharing/)
+[⬅ 30 Observability](../30-observability/) · [🗺 HLD line map](../) · [32 URL shortener ➡](../32-url-shortener/)

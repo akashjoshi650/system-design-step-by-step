@@ -1,4 +1,4 @@
-🔵 **HLD line** › 5 · Data storage at global scale › Station 11 of 37 · Course workbook p. 22
+🔵 **HLD line** › 5 · Data storage at global scale › Station 11 of 39 · Course workbook p. 22
 
 … ─ [○ 09 API gateway](../09-api-gateway/) ─ [○ 10 CDN](../10-cdn/) ─ **● 11 Relational databases & ACID** ─ [○ 12 Non-relational databases](../12-non-relational-databases/) ─ [○ 13 Indexing, replication & sharding](../13-indexing-replication-and-sharding/) ─ …
 

@@ -1,4 +1,4 @@
-🔵 **HLD line** › 2 · Quality attributes › Station 02 of 37 · Course workbook p. 5–6
+🔵 **HLD line** › 2 · Quality attributes › Station 02 of 39 · Course workbook p. 5–6
 
 [○ 01 Requirements & architectural drivers](../01-requirements-and-architectural-drivers/) ─ **● 02 Performance** ─ [○ 03 Scalability](../03-scalability/) ─ [○ 04 Availability & fault tolerance](../04-availability-and-fault-tolerance/) ─ …
 

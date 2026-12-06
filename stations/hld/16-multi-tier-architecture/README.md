@@ -1,4 +1,4 @@
-🔵 **HLD line** › 6 · Software architecture patterns › Station 16 of 37 · Course workbook p. 28
+🔵 **HLD line** › 6 · Software architecture patterns › Station 16 of 39 · Course workbook p. 28
 
 … ─ [○ 14 CAP theorem](../14-cap-theorem/) ─ [○ 15 Unstructured data storage](../15-unstructured-data-storage/) ─ **● 16 Multi-tier architecture** ─ [○ 17 Microservices](../17-microservices/) ─ [○ 18 Event-driven architecture](../18-event-driven-architecture/) ─ …
 

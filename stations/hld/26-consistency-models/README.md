@@ -1,15 +1,13 @@
-🔵 **HLD line** › AI systems › Station 36 of 37
+🔵 **HLD line** › Beyond the course (free resources) › Station 26 of 39
 
-… ─ [○ 34 Ride sharing](../34-ride-sharing/) ─ [○ 35 Ticketing & payments](../35-ticketing-and-payments/) ─ **● 36 RAG system** ─ [○ 37 LLM serving & cost](../37-llm-serving-and-cost/)
+… ─ [○ 24 Redis](../24-redis/) ─ [○ 25 Kafka](../25-kafka/) ─ **● 26 Consistency models** ─ [○ 27 Consensus](../27-consensus/) ─ [○ 28 Transactions & sagas](../28-transactions-and-sagas/) ─ …
 
-# 36 · RAG system
+# 26 · Consistency models
 
 **Status:** ⬜ Not started  <!-- change to ✅ Done · YYYY-MM-DD, and tick this station in the line map and the main README -->
 
 ## What this station covers
-- Chunking, hybrid search, re-ranking
-- Freshness and permissions on documents
-- Evaluating retrieval and answers
+Strong vs eventual, quorums, read-your-writes.
 
 ## Key takeaway
 _One line you'd say in an interview._
@@ -32,10 +30,10 @@ flowchart LR
 - [ ] Code, diagram or write-up (put files in this folder or link a repo):
 
 ## Free resources
-- [Eugene Yan: patterns for LLM systems](https://eugeneyan.com/writing/llm-patterns/)
+- [Kleppmann: Distributed Systems lectures](https://www.youtube.com/results?search_query=kleppmann+distributed+systems+lecture)
 
 ## Questions I still have
 
 
 ---
-[⬅ 35 Ticketing & payments](../35-ticketing-and-payments/) · [🗺 HLD line map](../) · [37 LLM serving & cost ➡](../37-llm-serving-and-cost/)
+[⬅ 25 Kafka](../25-kafka/) · [🗺 HLD line map](../) · [27 Consensus ➡](../27-consensus/)

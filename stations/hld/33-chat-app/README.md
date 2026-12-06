@@ -1,8 +1,8 @@
-🔵 **HLD line** › Interview case studies › Station 31 of 37
+🔵 **HLD line** › Interview case studies › Station 33 of 39
 
-… ─ [○ 29 Auth & security](../29-auth-and-security/) ─ [○ 30 URL shortener](../30-url-shortener/) ─ **● 31 Chat app** ─ [○ 32 News feed](../32-news-feed/) ─ [○ 33 Video streaming](../33-video-streaming/) ─ …
+… ─ [○ 31 Auth & security](../31-auth-and-security/) ─ [○ 32 URL shortener](../32-url-shortener/) ─ **● 33 Chat app** ─ [○ 34 News feed](../34-news-feed/) ─ [○ 35 Video streaming](../35-video-streaming/) ─ …
 
-# 31 · Chat app
+# 33 · Chat app
 
 **Status:** ⬜ Not started  <!-- change to ✅ Done · YYYY-MM-DD, and tick this station in the line map and the main README -->
 
@@ -39,4 +39,4 @@ flowchart LR
 
 
 ---
-[⬅ 30 URL shortener](../30-url-shortener/) · [🗺 HLD line map](../) · [32 News feed ➡](../32-news-feed/)
+[⬅ 32 URL shortener](../32-url-shortener/) · [🗺 HLD line map](../) · [34 News feed ➡](../34-news-feed/)

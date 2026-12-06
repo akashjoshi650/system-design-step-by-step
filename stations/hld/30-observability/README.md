@@ -1,15 +1,13 @@
-🔵 **HLD line** › Interview case studies › Station 32 of 37
+🔵 **HLD line** › Beyond the course (free resources) › Station 30 of 39
 
-… ─ [○ 30 URL shortener](../30-url-shortener/) ─ [○ 31 Chat app](../31-chat-app/) ─ **● 32 News feed** ─ [○ 33 Video streaming](../33-video-streaming/) ─ [○ 34 Ride sharing](../34-ride-sharing/) ─ …
+… ─ [○ 28 Transactions & sagas](../28-transactions-and-sagas/) ─ [○ 29 Rate limiting](../29-rate-limiting/) ─ **● 30 Observability** ─ [○ 31 Auth & security](../31-auth-and-security/) ─ [○ 32 URL shortener](../32-url-shortener/) ─ …
 
-# 32 · News feed
+# 30 · Observability
 
 **Status:** ⬜ Not started  <!-- change to ✅ Done · YYYY-MM-DD, and tick this station in the line map and the main README -->
 
 ## What this station covers
-- Fan-out on write vs read
-- Ranking, celebrity problem
-- Push notification pipeline
+Logs, metrics, traces.
 
 ## Key takeaway
 _One line you'd say in an interview._
@@ -32,10 +30,11 @@ flowchart LR
 - [ ] Code, diagram or write-up (put files in this folder or link a repo):
 
 ## Free resources
-- [Hello Interview: news feed](https://www.hellointerview.com/learn/system-design/problem-breakdowns/fb-news-feed)
+- [OpenTelemetry docs](https://opentelemetry.io/docs/)
+- [Google SRE book: SLOs](https://sre.google/sre-book/service-level-objectives/)
 
 ## Questions I still have
 
 
 ---
-[⬅ 31 Chat app](../31-chat-app/) · [🗺 HLD line map](../) · [33 Video streaming ➡](../33-video-streaming/)
+[⬅ 29 Rate limiting](../29-rate-limiting/) · [🗺 HLD line map](../) · [31 Auth & security ➡](../31-auth-and-security/)

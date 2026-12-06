@@ -1,4 +1,4 @@
-🔵 **HLD line** › 5 · Data storage at global scale › Station 12 of 37 · Course workbook p. 23
+🔵 **HLD line** › 5 · Data storage at global scale › Station 12 of 39 · Course workbook p. 23
 
 … ─ [○ 10 CDN](../10-cdn/) ─ [○ 11 Relational databases & ACID](../11-relational-databases-and-acid/) ─ **● 12 Non-relational databases** ─ [○ 13 Indexing, replication & sharding](../13-indexing-replication-and-sharding/) ─ [○ 14 CAP theorem](../14-cap-theorem/) ─ …
 

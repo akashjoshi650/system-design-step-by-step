@@ -1,15 +1,15 @@
-🔵 **HLD line** › Interview case studies › Station 30 of 37
+🔵 **HLD line** › Interview case studies › Station 36 of 39
 
-… ─ [○ 28 Observability](../28-observability/) ─ [○ 29 Auth & security](../29-auth-and-security/) ─ **● 30 URL shortener** ─ [○ 31 Chat app](../31-chat-app/) ─ [○ 32 News feed](../32-news-feed/) ─ …
+… ─ [○ 34 News feed](../34-news-feed/) ─ [○ 35 Video streaming](../35-video-streaming/) ─ **● 36 Ride sharing** ─ [○ 37 Ticketing & payments](../37-ticketing-and-payments/) ─ [○ 38 RAG system](../38-rag-system/) ─ …
 
-# 30 · URL shortener
+# 36 · Ride sharing
 
 **Status:** ⬜ Not started  <!-- change to ✅ Done · YYYY-MM-DD, and tick this station in the line map and the main README -->
 
 ## What this station covers
-- ID generation, base62
-- Read-heavy caching
-- Analytics on clicks
+- Geo-indexing: geohash, quadtree
+- Matching and dispatch
+- Surge and location updates at scale
 
 ## Key takeaway
 _One line you'd say in an interview._
@@ -32,10 +32,10 @@ flowchart LR
 - [ ] Code, diagram or write-up (put files in this folder or link a repo):
 
 ## Free resources
-- [Hello Interview: Bit.ly](https://www.hellointerview.com/learn/system-design/problem-breakdowns/bitly)
+- [Hello Interview: Uber](https://www.hellointerview.com/learn/system-design/problem-breakdowns/uber)
 
 ## Questions I still have
 
 
 ---
-[⬅ 29 Auth & security](../29-auth-and-security/) · [🗺 HLD line map](../) · [31 Chat app ➡](../31-chat-app/)
+[⬅ 35 Video streaming](../35-video-streaming/) · [🗺 HLD line map](../) · [37 Ticketing & payments ➡](../37-ticketing-and-payments/)

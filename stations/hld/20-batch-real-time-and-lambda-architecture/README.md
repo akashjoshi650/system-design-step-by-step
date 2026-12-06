@@ -1,4 +1,4 @@
-🔵 **HLD line** › 8 · Big data patterns › Station 20 of 37 · Course workbook p. 37–38
+🔵 **HLD line** › 8 · Big data patterns › Station 20 of 39 · Course workbook p. 37–38
 
 … ─ [○ 18 Event-driven architecture](../18-event-driven-architecture/) ─ [○ 19 Tumbling & session windows](../19-tumbling-and-session-windows/) ─ **● 20 Batch, real-time & Lambda architecture** ─ [○ 21 Discussion forum design](../21-discussion-forum-design/) ─ [○ 22 E-commerce marketplace design](../22-e-commerce-marketplace-design/) ─ …
 

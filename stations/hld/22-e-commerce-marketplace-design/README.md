@@ -1,6 +1,6 @@
-🔵 **HLD line** › 9 · Course practice designs › Station 22 of 37 · Course workbook p. 42–45
+🔵 **HLD line** › 9 · Course practice designs › Station 22 of 39 · Course workbook p. 42–45
 
-… ─ [○ 20 Batch, real-time & Lambda architecture](../20-batch-real-time-and-lambda-architecture/) ─ [○ 21 Discussion forum design](../21-discussion-forum-design/) ─ **● 22 E-commerce marketplace design** ─ [○ 23 Caching](../23-caching/) ─ [○ 24 Consistency models](../24-consistency-models/) ─ …
+… ─ [○ 20 Batch, real-time & Lambda architecture](../20-batch-real-time-and-lambda-architecture/) ─ [○ 21 Discussion forum design](../21-discussion-forum-design/) ─ **● 22 E-commerce marketplace design** ─ [○ 23 Caching](../23-caching/) ─ [○ 24 Redis](../24-redis/) ─ …
 
 # 22 · E-commerce marketplace design
 

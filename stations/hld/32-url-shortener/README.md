@@ -1,13 +1,15 @@
-🔵 **HLD line** › Beyond the course (free resources) › Station 27 of 37
+🔵 **HLD line** › Interview case studies › Station 32 of 39
 
-… ─ [○ 25 Consensus](../25-consensus/) ─ [○ 26 Transactions & sagas](../26-transactions-and-sagas/) ─ **● 27 Rate limiting** ─ [○ 28 Observability](../28-observability/) ─ [○ 29 Auth & security](../29-auth-and-security/) ─ …
+… ─ [○ 30 Observability](../30-observability/) ─ [○ 31 Auth & security](../31-auth-and-security/) ─ **● 32 URL shortener** ─ [○ 33 Chat app](../33-chat-app/) ─ [○ 34 News feed](../34-news-feed/) ─ …
 
-# 27 · Rate limiting
+# 32 · URL shortener
 
 **Status:** ⬜ Not started  <!-- change to ✅ Done · YYYY-MM-DD, and tick this station in the line map and the main README -->
 
 ## What this station covers
-Token bucket, sliding window.
+- ID generation, base62
+- Read-heavy caching
+- Analytics on clicks
 
 ## Key takeaway
 _One line you'd say in an interview._
@@ -30,10 +32,10 @@ flowchart LR
 - [ ] Code, diagram or write-up (put files in this folder or link a repo):
 
 ## Free resources
-- [Rate limiting (Hello Interview, free)](https://www.hellointerview.com/learn/system-design/problem-breakdowns/distributed-rate-limiter)
+- [Hello Interview: Bit.ly](https://www.hellointerview.com/learn/system-design/problem-breakdowns/bitly)
 
 ## Questions I still have
 
 
 ---
-[⬅ 26 Transactions & sagas](../26-transactions-and-sagas/) · [🗺 HLD line map](../) · [28 Observability ➡](../28-observability/)
+[⬅ 31 Auth & security](../31-auth-and-security/) · [🗺 HLD line map](../) · [33 Chat app ➡](../33-chat-app/)

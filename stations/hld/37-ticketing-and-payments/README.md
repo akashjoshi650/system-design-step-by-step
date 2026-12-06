@@ -1,13 +1,15 @@
-🔵 **HLD line** › Beyond the course (free resources) › Station 25 of 37
+🔵 **HLD line** › Interview case studies › Station 37 of 39
 
-… ─ [○ 23 Caching](../23-caching/) ─ [○ 24 Consistency models](../24-consistency-models/) ─ **● 25 Consensus** ─ [○ 26 Transactions & sagas](../26-transactions-and-sagas/) ─ [○ 27 Rate limiting](../27-rate-limiting/) ─ …
+… ─ [○ 35 Video streaming](../35-video-streaming/) ─ [○ 36 Ride sharing](../36-ride-sharing/) ─ **● 37 Ticketing & payments** ─ [○ 38 RAG system](../38-rag-system/) ─ [○ 39 LLM serving & cost](../39-llm-serving-and-cost/)
 
-# 25 · Consensus
+# 37 · Ticketing & payments
 
 **Status:** ⬜ Not started  <!-- change to ✅ Done · YYYY-MM-DD, and tick this station in the line map and the main README -->
 
 ## What this station covers
-Raft, leader election.
+- Seat holds and double-booking
+- Idempotent payments, ledgers
+- Handling flash sales
 
 ## Key takeaway
 _One line you'd say in an interview._
@@ -30,11 +32,10 @@ flowchart LR
 - [ ] Code, diagram or write-up (put files in this folder or link a repo):
 
 ## Free resources
-- [Raft visualised (Secret Lives of Data)](https://thesecretlivesofdata.com/raft/)
-- [Raft site](https://raft.github.io/)
+- [Hello Interview: Ticketmaster](https://www.hellointerview.com/learn/system-design/problem-breakdowns/ticketmaster)
 
 ## Questions I still have
 
 
 ---
-[⬅ 24 Consistency models](../24-consistency-models/) · [🗺 HLD line map](../) · [26 Transactions & sagas ➡](../26-transactions-and-sagas/)
+[⬅ 36 Ride sharing](../36-ride-sharing/) · [🗺 HLD line map](../) · [38 RAG system ➡](../38-rag-system/)

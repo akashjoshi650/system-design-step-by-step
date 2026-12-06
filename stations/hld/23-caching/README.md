@@ -1,6 +1,6 @@
-🔵 **HLD line** › Beyond the course (free resources) › Station 23 of 37
+🔵 **HLD line** › Beyond the course (free resources) › Station 23 of 39
 
-… ─ [○ 21 Discussion forum design](../21-discussion-forum-design/) ─ [○ 22 E-commerce marketplace design](../22-e-commerce-marketplace-design/) ─ **● 23 Caching** ─ [○ 24 Consistency models](../24-consistency-models/) ─ [○ 25 Consensus](../25-consensus/) ─ …
+… ─ [○ 21 Discussion forum design](../21-discussion-forum-design/) ─ [○ 22 E-commerce marketplace design](../22-e-commerce-marketplace-design/) ─ **● 23 Caching** ─ [○ 24 Redis](../24-redis/) ─ [○ 25 Kafka](../25-kafka/) ─ …
 
 # 23 · Caching
 
@@ -37,4 +37,4 @@ flowchart LR
 
 
 ---
-[⬅ 22 E-commerce marketplace design](../22-e-commerce-marketplace-design/) · [🗺 HLD line map](../) · [24 Consistency models ➡](../24-consistency-models/)
+[⬅ 22 E-commerce marketplace design](../22-e-commerce-marketplace-design/) · [🗺 HLD line map](../) · [24 Redis ➡](../24-redis/)

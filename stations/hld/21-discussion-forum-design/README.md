@@ -1,4 +1,4 @@
-🔵 **HLD line** › 9 · Course practice designs › Station 21 of 37 · Course workbook p. 39–41
+🔵 **HLD line** › 9 · Course practice designs › Station 21 of 39 · Course workbook p. 39–41
 
 … ─ [○ 19 Tumbling & session windows](../19-tumbling-and-session-windows/) ─ [○ 20 Batch, real-time & Lambda architecture](../20-batch-real-time-and-lambda-architecture/) ─ **● 21 Discussion forum design** ─ [○ 22 E-commerce marketplace design](../22-e-commerce-marketplace-design/) ─ [○ 23 Caching](../23-caching/) ─ …
 

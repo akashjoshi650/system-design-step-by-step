@@ -1,4 +1,4 @@
-🔵 **HLD line** › 7 · Processing infinite event streams › Station 19 of 37 · Course workbook p. 33–36
+🔵 **HLD line** › 7 · Processing infinite event streams › Station 19 of 39 · Course workbook p. 33–36
 
 … ─ [○ 17 Microservices](../17-microservices/) ─ [○ 18 Event-driven architecture](../18-event-driven-architecture/) ─ **● 19 Tumbling & session windows** ─ [○ 20 Batch, real-time & Lambda architecture](../20-batch-real-time-and-lambda-architecture/) ─ [○ 21 Discussion forum design](../21-discussion-forum-design/) ─ …
 
